@@ -1,0 +1,63 @@
+<% content_for :title, "Orden #{order_reference(@order)} | Mini Lokal" %>
+
+<section class="mb-8 grid gap-5 border-b border-gray-200 pb-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center" aria-labelledby="order-title">
+  <div class="inline-grid h-12 w-12 place-items-center rounded-full bg-success-bg text-xl font-bold text-success-text" aria-hidden="true">✓</div>
+  <div class="grid gap-1">
+    <p class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Orden creada</p>
+    <h1 id="order-title" class="font-serif text-3xl leading-tight text-lk-green md:text-4xl">Orden <%= order_reference(@order) %></h1>
+    <p class="max-w-[65ch] text-sm text-gray-600 md:text-base">Registramos la compra de <%= @order.shop.name %> y la separamos por maker.</p>
+  </div>
+  <%= link_to "Volver al catálogo", root_path, class: "inline-flex h-11 items-center justify-center rounded-md border border-lk-charcoal px-4 text-sm font-bold text-lk-charcoal no-underline transition-colors hover:bg-lk-charcoal hover:text-gray-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple md:text-base" %>
+</section>
+
+<dl class="mb-10 grid overflow-hidden rounded-md border border-gray-200 bg-gray-0 sm:grid-cols-3">
+  <div class="grid gap-1 border-b border-gray-100 p-4 sm:border-r sm:border-b-0 md:p-5">
+    <dt class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Fecha</dt>
+    <dd class="font-bold text-lk-charcoal"><%= l(@order.placed_at, format: :short) %></dd>
+  </div>
+  <div class="grid gap-1 border-b border-gray-100 p-4 sm:border-r sm:border-b-0 md:p-5">
+    <dt class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Subórdenes</dt>
+    <dd class="font-bold tabular-nums text-lk-charcoal"><%= @order.sub_orders.size %></dd>
+  </div>
+  <div class="grid gap-1 p-4 md:p-5">
+    <dt class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Total neto</dt>
+    <dd class="text-lg font-bold tabular-nums text-lk-charcoal"><%= money(@order.total_cents) %></dd>
+  </div>
+</dl>
+
+<div class="grid gap-8">
+  <% @order.sub_orders.each do |sub_order| %>
+    <section class="overflow-hidden rounded-md border border-gray-200 bg-gray-0" aria-labelledby="sub-order-<%= sub_order.id %>">
+      <header class="flex items-end justify-between gap-4 border-b border-gray-200 bg-gray-50 p-4 md:p-5">
+        <div class="grid gap-1">
+          <p class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Suborden <%= order_reference(@order) %>-<%= sub_order.id %></p>
+          <h2 id="sub-order-<%= sub_order.id %>" class="text-base font-bold text-lk-charcoal md:text-xl"><%= sub_order.maker.name %></h2>
+        </div>
+        <strong class="text-base tabular-nums text-lk-charcoal md:text-lg"><%= money(sub_order.subtotal_cents) %></strong>
+      </header>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[40rem] border-collapse text-left text-xs md:text-sm">
+          <thead class="border-b-2 border-gray-200 bg-gray-100 text-gray-500">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-bold uppercase md:px-5">Producto</th>
+              <th scope="col" class="px-4 py-3 text-right font-bold uppercase md:px-5">Cantidad</th>
+              <th scope="col" class="px-4 py-3 text-right font-bold uppercase md:px-5">Precio unitario</th>
+              <th scope="col" class="px-4 py-3 text-right font-bold uppercase md:px-5">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            <% sub_order.order_items.each do |item| %>
+              <tr class="bg-gray-0 transition-colors hover:bg-gray-50">
+                <td class="px-4 py-4 font-semibold text-lk-charcoal md:px-5"><%= item.product.name %></td>
+                <td class="px-4 py-4 text-right tabular-nums text-gray-700 md:px-5"><%= item.quantity %></td>
+                <td class="px-4 py-4 text-right tabular-nums text-gray-700 md:px-5"><%= money(item.unit_price_cents) %></td>
+                <td class="px-4 py-4 text-right font-bold tabular-nums text-lk-charcoal md:px-5"><%= money(item.subtotal_cents) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% end %>
+</div>

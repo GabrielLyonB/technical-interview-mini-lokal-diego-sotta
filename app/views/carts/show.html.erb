@@ -1,0 +1,88 @@
+<% content_for :title, "Carrito | Mini Lokal" %>
+
+<header class="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+  <div class="grid gap-2">
+    <p class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Tu compra</p>
+    <h1 class="font-serif text-3xl leading-tight text-lk-green md:text-4xl">Carrito</h1>
+    <p class="text-sm text-gray-600 md:text-base">Revisa cantidades y subtotales antes de crear la orden.</p>
+  </div>
+  <%= link_to "Seguir comprando", root_path, class: "inline-flex h-11 items-center justify-center rounded-md border border-lk-charcoal px-4 text-sm font-bold text-lk-charcoal no-underline transition-colors hover:bg-lk-charcoal hover:text-gray-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple md:text-base" %>
+</header>
+
+<% if current_cart.empty? %>
+  <section class="grid max-w-xl justify-items-start gap-3 py-12">
+    <span class="inline-grid h-12 w-12 place-items-center rounded-full bg-lk-purple-light text-xl font-bold text-lk-purple-deep" aria-hidden="true">0</span>
+    <h2 class="text-xl font-bold text-lk-charcoal">Tu carrito está vacío</h2>
+    <p class="text-sm text-gray-600 md:text-base">Explora el catálogo y agrega productos de uno o más makers.</p>
+    <%= link_to "Ver catálogo", root_path, class: "mt-2 inline-flex h-11 items-center justify-center rounded-md bg-lk-charcoal px-4 text-sm font-bold text-gray-0 no-underline transition-colors hover:bg-lk-charcoal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple md:text-base" %>
+  </section>
+<% else %>
+  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div class="grid min-w-0 gap-8">
+      <% current_cart.grouped_items.each do |maker, items| %>
+        <section class="overflow-hidden rounded-md border border-gray-200 bg-gray-0" aria-labelledby="cart-maker-<%= maker.id %>">
+          <header class="flex items-end justify-between gap-4 border-b border-gray-200 bg-gray-50 p-4 md:p-5">
+            <div class="grid gap-1">
+              <p class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Suborden</p>
+              <h2 id="cart-maker-<%= maker.id %>" class="text-base font-bold text-lk-charcoal md:text-xl"><%= maker.name %></h2>
+            </div>
+            <strong class="text-base tabular-nums text-lk-charcoal md:text-lg"><%= money(items.sum(&:subtotal_cents)) %></strong>
+          </header>
+
+          <div class="divide-y divide-gray-100">
+            <% items.each do |item| %>
+              <article class="grid min-w-0 grid-cols-[4rem_minmax(0,1fr)] items-center gap-3 p-4 md:grid-cols-[4rem_minmax(8rem,1fr)_auto_auto_auto] md:gap-5">
+                <%= render "shared/product_visual", product: item.product, compact: true %>
+
+                <div class="grid min-w-0 gap-1">
+                  <h3 class="truncate text-base font-bold text-lk-charcoal"><%= item.product.name %></h3>
+                  <p class="text-xs text-gray-600 md:text-sm"><%= money(item.product.price_cents) %> por unidad</p>
+                </div>
+
+                <%= form_with url: cart_item_path(item.product), method: :patch, class: "col-span-2 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 md:col-span-1" do |form| %>
+                  <div class="grid gap-1">
+                    <%= form.label :quantity, "Cantidad", for: "cart-item-#{item.product.id}-quantity", class: "text-xs font-medium text-gray-600" %>
+                    <%= form.number_field :quantity, id: "cart-item-#{item.product.id}-quantity", value: item.quantity, min: 1, max: item.product.stock, step: 1, inputmode: "numeric", class: "h-11 w-full min-w-16 rounded-md border border-gray-300 bg-gray-0 px-2 text-center text-base text-lk-charcoal focus:border-lk-purple focus:outline-none focus:ring-3 focus:ring-lk-purple-light md:w-20" %>
+                  </div>
+                  <%= form.submit "Actualizar", class: "h-11 cursor-pointer rounded-md border border-gray-300 bg-gray-0 px-3 text-sm font-bold text-gray-700 transition-colors hover:border-gray-500 hover:text-lk-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple" %>
+                <% end %>
+
+                <div class="col-span-1 grid gap-1 tabular-nums md:col-span-1 md:text-right">
+                  <span class="text-xs text-gray-600 md:text-sm">Subtotal</span>
+                  <strong class="text-sm text-lk-charcoal md:text-base"><%= money(item.subtotal_cents) %></strong>
+                </div>
+
+                <%= button_to "Eliminar", cart_item_path(item.product), method: :delete, class: "min-h-11 cursor-pointer border-0 bg-transparent px-0 text-sm font-semibold text-danger underline underline-offset-4 transition-colors hover:text-danger-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple" %>
+              </article>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+    </div>
+
+    <aside class="grid gap-5 rounded-md border border-lk-warm-gray bg-gray-0 p-5 lg:sticky lg:top-6" aria-labelledby="order-summary-title">
+      <div class="grid gap-1">
+        <p class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Resumen</p>
+        <h2 id="order-summary-title" class="text-base font-bold text-lk-charcoal md:text-xl">Una orden, <%= count_with_noun(current_cart.grouped_items.size, "maker", "makers") %></h2>
+      </div>
+
+      <dl class="grid gap-3">
+        <div class="flex justify-between gap-4 text-gray-600">
+          <dt>Productos</dt>
+          <dd class="font-bold tabular-nums text-lk-charcoal"><%= current_cart.total_quantity %></dd>
+        </div>
+        <div class="flex justify-between gap-4 text-gray-600">
+          <dt>Subórdenes</dt>
+          <dd class="font-bold tabular-nums text-lk-charcoal"><%= current_cart.grouped_items.size %></dd>
+        </div>
+        <div class="mt-2 flex justify-between gap-4 border-t border-gray-200 pt-4 text-lg text-lk-charcoal">
+          <dt>Total neto</dt>
+          <dd class="font-bold tabular-nums"><%= money(current_cart.total_cents) %></dd>
+        </div>
+      </dl>
+
+      <%= button_to "Crear orden", orders_path, method: :post, class: "h-12 w-full cursor-pointer rounded-lg border border-transparent bg-lk-green px-4 text-base font-bold text-gray-0 transition-colors hover:bg-lk-green-mid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple" %>
+      <p class="text-center text-xs text-gray-600 md:text-sm">Los precios quedarán guardados al momento de crear la orden.</p>
+    </aside>
+  </div>
+<% end %>

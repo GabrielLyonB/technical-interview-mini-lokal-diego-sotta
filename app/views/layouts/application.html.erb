@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title><%= content_for(:title) || "Mini Lokal" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Tecnical Interview Mini Lokal">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body class="min-h-screen bg-gray-50 pb-[max(2rem,env(safe-area-inset-bottom))] font-sans text-sm leading-6 text-lk-charcoal antialiased md:text-base">
+    <a class="fixed top-2 left-2 z-50 -translate-y-24 rounded bg-lk-charcoal px-4 py-3 font-semibold text-gray-0 transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-lk-purple" href="#main-content">Ir al contenido principal</a>
+
+    <header class="border-b border-gray-200 bg-gray-0">
+      <div class="mx-auto grid min-h-20 w-full max-w-7xl grid-cols-[auto_1fr] items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6 md:grid-cols-[auto_1fr_auto] lg:px-8">
+        <%= link_to "Lokal", root_path, class: "font-serif text-3xl leading-none text-lk-green no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lk-purple", aria: { label: "Ir al catálogo" } %>
+
+        <nav class="flex h-11 items-stretch justify-end gap-5 sm:gap-8 md:justify-start" aria-label="Navegación principal">
+          <%= link_to "Catálogo", root_path, class: "inline-flex items-center border-b-2 px-1 font-semibold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple #{current_page?(root_path) ? "border-lk-green text-lk-charcoal" : "border-transparent text-gray-600 hover:border-gray-300 hover:text-lk-charcoal"}" %>
+          <%= link_to cart_path, class: "inline-flex items-center gap-2 border-b-2 px-1 font-semibold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple #{current_page?(cart_path) ? "border-lk-green text-lk-charcoal" : "border-transparent text-gray-600 hover:border-gray-300 hover:text-lk-charcoal"}" do %>
+            Carrito
+            <span class="inline-grid h-6 min-w-6 place-items-center rounded-full bg-lk-purple-light px-1 text-xs font-bold tabular-nums text-lk-purple-deep" aria-label="<%= count_with_noun(current_cart.total_quantity, "producto", "productos") %>"><%= current_cart.total_quantity %></span>
+          <% end %>
+        </nav>
+
+        <div class="col-span-2 flex items-baseline gap-2 border-t border-gray-100 pt-2 text-xs text-gray-600 md:col-span-1 md:border-0 md:pt-0 md:text-right md:text-sm">
+          <span class="text-gray-500 md:block">Comprando para</span>
+          <strong class="text-lk-charcoal"><%= current_shop.name %></strong>
+        </div>
+      </div>
+    </header>
+
+    <% if notice.present? || alert.present? %>
+      <div class="mx-auto grid w-full max-w-7xl gap-2 px-4 pt-4 sm:px-6 lg:px-8" aria-live="polite">
+        <% if notice.present? %>
+          <p class="rounded-md border border-success-border bg-success-bg px-4 py-3 font-semibold text-success-text"><%= notice %></p>
+        <% end %>
+        <% if alert.present? %>
+          <p class="rounded-md border border-error-border bg-error-bg px-4 py-3 font-semibold text-error-text"><%= alert %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <main id="main-content" class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 md:py-12 lg:px-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>

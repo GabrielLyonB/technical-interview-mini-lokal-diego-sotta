@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lokal — Component Brand Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────────
+       DESIGN TOKENS
+    ───────────────────────────────────────────── */
+    :root {
+      /* Brand */
+      --lk-green:         #00594C;
+      --lk-green-light:   #EEF6F5;
+      --lk-green-mid:     #0A7A66;
+      --lk-purple:        #B1A2CA;
+      --lk-purple-light:  #F7F5FB;
+      --lk-purple-mid:    #9D8BB8;
+      --lk-purple-deep:   #6B5B8A;
+      --lk-sage:          #9CAF88;
+      --lk-sage-light:    #F7F9F6;
+      --lk-warm-gray:     #D7D2CB;
+      --lk-warm-gray-bg:  #FAF9F7;
+
+      /* Neutrals */
+      --gray-0:    #FFFFFF;
+      --gray-50:   #F8F9F9;
+      --gray-100:  #F1F3F2;
+      --gray-200:  #E3E7E5;
+      --gray-300:  #D4DBD8;
+      --gray-400:  #C6CFCB;
+      --gray-500:  #8F9E99;
+      --gray-600:  #5C706A;
+      --gray-700:  #3D5249;
+      --gray-800:  #2A3A35;
+      --gray-900:  #1A2622;
+
+      /* Moss Dark (primary interactive) */
+      --moss-dark:       #1E2B27;  /* was #1F2937 — warm green-gray, same temp family as lk-green */
+      --moss-dark-hover: #141E1B;
+      --moss-dark-light: #EAF0EE;
+
+      /* Semantic */
+      --success-bg:   #ECFDF5;
+      --success-text: #065F46;
+      --success-border:#6EE7B7;
+      --warning-bg:   #FFFBEB;
+      --warning-text: #92400E;
+      --warning-border:#F59E0B;
+      --error-bg:     #FEF2F2;
+      --error-text:   #991B1B;
+      --error-border: #FCA5A5;
+      --info-bg:      #EFF6FF;
+      --info-text:    #1E40AF;
+      --info-border:  #93C5FD;
+
+      /* Red */
+      --red:        #DC2626;
+      --red-hover:  #B91C1C;
+      --red-light:  #FEF2F2;
+
+      /* Yellow */
+      --yellow:      #F59E0B;  /* Tailwind amber-400 — más cálido, mejor contraste que #E5C100 */
+      --yellow-light:#FFFBEB;
+
+      /* Typography */
+      --font-serif: 'DM Serif Display', Georgia, serif;
+      --font-sans:  'Source Sans 3', system-ui, sans-serif;
+      --font-mono:  'JetBrains Mono', monospace;
+
+      /* Spacing (4px base grid) */
+      --space-1:  4px;
+      --space-2:  8px;
+      --space-3:  12px;
+      --space-4:  16px;
+      --space-5:  20px;
+      --space-6:  24px;
+      --space-8:  32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+
+      /* Border radius */
+      --radius-sm:   4px;
+      --radius-md:   8px;
+      --radius-lg:   12px;
+      --radius-xl:   16px;
+      --radius-pill: 9999px;
+
+      /* Shadows */
+      --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.10), 0 1px 2px -1px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+
+      /* Transitions */
+      --transition: 150ms ease;
+    }
+
+    /* ─────────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--moss-dark);
+      background: var(--gray-50);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ─────────────────────────────────────────────
+       SIDEBAR
+    ───────────────────────────────────────────── */
+    .sidebar {
+      width: 240px;
+      min-width: 240px;
+      background: var(--gray-0);
+      border-right: 1px solid var(--gray-200);
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      padding: var(--space-6) var(--space-6) var(--space-4);
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .sidebar-wordmark {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--lk-green);
+      letter-spacing: -0.5px;
+      display: block;
+    }
+
+    .sidebar-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      padding: var(--space-4) 0 var(--space-8);
+      flex: 1;
+    }
+
+    .sidebar-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray-400);
+      padding: var(--space-4) var(--space-6) var(--space-2);
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 7px var(--space-6);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .sidebar-link:hover {
+      color: var(--moss-dark);
+      background: var(--gray-50);
+    }
+
+    .sidebar-link.active {
+      color: var(--moss-dark);
+      background: var(--gray-50);
+      border-left-color: var(--lk-purple);
+      font-weight: 600;
+    }
+
+    .sidebar-link .num {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: var(--gray-400);
+      min-width: 20px;
+    }
+
+    /* ─────────────────────────────────────────────
+       MAIN CONTENT
+    ───────────────────────────────────────────── */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      padding: var(--space-12) var(--space-12) var(--space-20);
+      max-width: calc(240px + 960px);
+    }
+
+    .content-area {
+      max-width: 900px;
+    }
+
+    /* ─────────────────────────────────────────────
+       SECTION STRUCTURE
+    ───────────────────────────────────────────── */
+    .section {
+      padding-top: var(--space-12);
+      padding-bottom: var(--space-16);
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--lk-green);
+      letter-spacing: -0.5px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: var(--space-8);
+      max-width: 680px;
+    }
+
+    .subsection-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gray-500);
+      margin-bottom: var(--space-4);
+      margin-top: var(--space-8);
+    }
+
+    .rule-box {
+      background: var(--lk-green-light);
+      border-left: 3px solid var(--lk-green);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-5);
+      font-size: 13px;
+      color: var(--lk-green);
+      margin-bottom: var(--space-4);
+    }
+
+    .rule-box strong { display: block; font-weight: 700; margin-bottom: 2px; }
+
+    /* Demo containers */
+    .demo-box {
+      background: var(--gray-0);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      margin-bottom: var(--space-4);
+    }
+
+    .demo-box.dark {
+      background: var(--moss-dark);
+    }
+
+    .demo-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-400);
+      margin-bottom: var(--space-3);
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .flex-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4); }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: var(--space-4); }
+
+    /* Token pill */
+    .token {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ─────────────────────────────────────────────
+       01 — FILOSOFÍA DE COLOR
+    ───────────────────────────────────────────── */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .philosophy-card {
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .philosophy-card .dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      margin-bottom: var(--space-2);
+    }
+
+    .philosophy-card .ph-role {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .philosophy-card .ph-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .philosophy-card .ph-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      opacity: 0.75;
+    }
+
+    .bad-good {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .bad-box, .good-box {
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+    }
+
+    .bad-box {
+      background: var(--red-light);
+      border: 1px solid var(--error-border);
+    }
+
+    .good-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+    }
+
+    .bad-box h4 { color: var(--error-text); font-size: 12px; font-weight: 700; margin-bottom: var(--space-3); }
+    .good-box h4 { color: var(--success-text); font-size: 12px; font-weight: 700; margin-bottom: var(--space-3); }
+
+    .bad-box li, .good-box li {
+      font-size: 13px;
+      margin-left: var(--space-4);
+      margin-bottom: var(--space-1);
+    }
+
+    /* ─────────────────────────────────────────────
+       02 — PALETA DE COLORES
+    ───────────────────────────────────────────── */
+    .color-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-500);
+      margin-top: var(--space-8);
+      margin-bottom: var(--space-3);
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-4);
+    }
+
+    .swatch {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-width: 80px;
+      flex: 1;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .swatch-color {
+      height: 64px;
+    }
+
+    .swatch-info {
+      padding: 6px 8px;
+      background: var(--gray-0);
+      border-top: 1px solid var(--gray-100);
+    }
+
+    .swatch-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--moss-dark);
+      line-height: 1.3;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gray-500);
+    }
+
+    .swatch-use {
+      font-size: 10px;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    /* ─────────────────────────────────────────────
+       03 — TIPOGRAFÍA
+    ───────────────────────────────────────────── */
+    .type-scale-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-5);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .type-meta {
+      min-width: 120px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gray-500);
+    }
+
+    .type-sample-serif { font-family: var(--font-serif); color: var(--lk-green); }
+    .type-sample-sans  { font-family: var(--font-sans);  color: var(--moss-dark); }
+
+    /* ─────────────────────────────────────────────
+       04 — ESPACIADO
+    ───────────────────────────────────────────── */
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      padding: 6px 0;
+    }
+
+    .spacing-bar {
+      background: var(--lk-purple);
+      height: 20px;
+      border-radius: 3px;
+      min-width: 4px;
+    }
+
+    .spacing-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray-600);
+      min-width: 100px;
+    }
+
+    .spacing-px {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    .radius-demo {
+      display: flex;
+      gap: var(--space-5);
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-top: var(--space-4);
+    }
+
+    .radius-box {
+      width: 64px;
+      height: 64px;
+      background: var(--lk-purple-light);
+      border: 2px solid var(--lk-purple);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radius-box .r-name { font-size: 10px; font-weight: 700; color: var(--lk-purple-deep); }
+    .radius-box .r-val  { font-family: var(--font-mono); font-size: 10px; color: var(--lk-purple-mid); }
+
+    /* ─────────────────────────────────────────────
+       05 — BOTONES
+    ───────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-md);
+      transition: background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    /* Sizes */
+    .btn-sm  { height: 32px; padding: 0 12px; font-size: 13px; }
+    .btn-md  { height: 40px; padding: 0 16px; font-size: 14px; }
+    .btn-lg  { height: 48px; padding: 0 20px; font-size: 15px; }
+
+    /* Variants */
+    .btn-primary {
+      background: var(--moss-dark);
+      border-color: var(--moss-dark);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--moss-dark-hover); border-color: var(--moss-dark-hover); }
+    .btn-primary:focus-visible { outline: 2px solid var(--lk-purple); outline-offset: 2px; }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--moss-dark);
+      color: var(--moss-dark);
+    }
+    .btn-secondary:hover { background: var(--moss-dark); color: #fff; }
+    .btn-secondary:focus-visible { outline: 2px solid var(--lk-purple); outline-offset: 2px; }
+
+    .btn-brand {
+      background: var(--lk-green);
+      border-color: var(--lk-green);
+      color: #fff;
+    }
+    .btn-brand:hover { background: var(--lk-green-mid); border-color: var(--lk-green-mid); }
+    .btn-brand:focus-visible { outline: 2px solid var(--lk-green); outline-offset: 2px; }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--gray-300);
+      color: var(--gray-700);
+    }
+    .btn-ghost:hover { background: var(--gray-100); border-color: var(--gray-400); }
+    .btn-ghost:focus-visible { outline: 2px solid var(--lk-purple); outline-offset: 2px; }
+
+    .btn-danger {
+      background: transparent;
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .btn-danger:hover { background: var(--red); color: #fff; }
+    .btn-danger:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+    .btn-text {
+      background: transparent;
+      border-color: transparent;
+      color: var(--moss-dark);
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+    .btn-text:hover { color: var(--lk-green); text-decoration: underline; }
+
+    .btn-purple {
+      background: var(--lk-purple);
+      border-color: var(--lk-purple);
+      color: #fff;
+    }
+    .btn-purple:hover { background: var(--lk-purple-mid); border-color: var(--lk-purple-mid); }
+
+    .btn:disabled, .btn-disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-loading {
+      position: relative;
+      color: transparent !important;
+      pointer-events: none;
+    }
+
+    .btn-loading::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      color: inherit;
+    }
+
+    .btn-primary.btn-loading::after  { border-color: rgba(255,255,255,0.4); border-top-color: transparent; }
+    .btn-secondary.btn-loading::after { border-color: var(--moss-dark); border-top-color: transparent; opacity:0.4; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn-icon-only { padding: 0; width: 40px; }
+    .btn-icon-only.btn-sm { width: 32px; }
+    .btn-icon-only.btn-lg { width: 48px; }
+
+    /* ─────────────────────────────────────────────
+       06 — FORMULARIOS
+    ───────────────────────────────────────────── */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-700);
+      line-height: 1.4;
+    }
+
+    .form-label .required {
+      color: var(--red);
+      margin-left: 2px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--moss-dark);
+      background: var(--gray-0);
+      border: 1.5px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      width: 100%;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      appearance: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--gray-400);
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--lk-purple);
+      box-shadow: 0 0 0 3px rgba(177, 162, 202, 0.25);
+    }
+
+    .form-input.is-error,
+    .form-select.is-error,
+    .form-textarea.is-error {
+      border-color: var(--red);
+    }
+
+    .form-input.is-error:focus,
+    .form-select.is-error:focus,
+    .form-textarea.is-error:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+    }
+
+    .form-input.is-success {
+      border-color: var(--lk-green);
+    }
+
+    .form-input:disabled,
+    .form-select:disabled,
+    .form-textarea:disabled {
+      background: var(--gray-100);
+      color: var(--gray-500);
+      cursor: not-allowed;
+    }
+
+    .form-textarea { resize: vertical; min-height: 88px; }
+
+    .form-helper {
+      font-size: 12px;
+      color: var(--gray-500);
+      line-height: 1.4;
+    }
+
+    .form-error {
+      font-size: 12px;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .form-success-msg {
+      font-size: 12px;
+      color: var(--lk-green);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Input with icon */
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-wrapper .input-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .input-wrapper .form-input {
+      padding-left: 36px;
+    }
+
+    .input-wrapper .input-icon-right {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-400);
+      pointer-events: none;
+    }
+
+    /* Select */
+    .form-select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238F9E99' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
+      padding-right: 36px;
+    }
+
+    /* Checkbox & Radio */
+    .checkbox-wrapper, .radio-wrapper {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      cursor: pointer;
+    }
+
+    .checkbox-wrapper input[type="checkbox"],
+    .radio-wrapper input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--moss-dark);
+      flex-shrink: 0;
+    }
+
+    .checkbox-wrapper label,
+    .radio-wrapper label {
+      font-size: 14px;
+      color: var(--moss-dark);
+      cursor: pointer;
+    }
+
+    /* ─────────────────────────────────────────────
+       07 — TARJETAS
+    ───────────────────────────────────────────── */
+    .card {
+      background: var(--gray-0);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      transition: box-shadow var(--transition);
+    }
+
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    .card-list {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-5);
+    }
+
+    .card-list-img {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--gray-100);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-400);
+      font-size: 18px;
+    }
+
+    .card-list-body { flex: 1; min-width: 0; }
+    .card-list-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--moss-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-list-sub {
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+    .card-list-action { flex-shrink: 0; }
+
+    /* Detail card with stripe */
+    .card-detail {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-detail::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 3px;
+      background: var(--lk-purple);
+      border-radius: 3px 0 0 3px;
+    }
+
+    .card-detail-body {
+      padding: var(--space-5) var(--space-6);
+    }
+
+    .card-detail-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--moss-dark);
+      margin-bottom: var(--space-1);
+    }
+
+    .card-detail-meta {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-bottom: var(--space-4);
+    }
+
+    .card-detail-footer {
+      padding: var(--space-3) var(--space-6);
+      background: var(--gray-50);
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+
+    /* Product card */
+    .card-product {
+      overflow: hidden;
+    }
+
+    .card-product-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-400);
+      font-size: 32px;
+    }
+
+    .card-product-body {
+      padding: var(--space-4);
+    }
+
+    .card-product-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--moss-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-product-sku {
+      font-size: 11px;
+      color: var(--gray-400);
+      font-family: var(--font-mono);
+      margin-bottom: var(--space-3);
+    }
+
+    .card-product-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--moss-dark);
+    }
+
+    .card-product-price-sub {
+      font-size: 12px;
+      color: var(--gray-500);
+      font-weight: 400;
+    }
+
+    /* Stat card */
+    .card-stat {
+      padding: var(--space-5) var(--space-6);
+    }
+
+    .card-stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gray-500);
+      margin-bottom: var(--space-2);
+    }
+
+    .card-stat-value {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      color: var(--moss-dark);
+      line-height: 1.1;
+    }
+
+    .card-stat-change {
+      font-size: 12px;
+      margin-top: var(--space-2);
+    }
+
+    .card-stat-change.up   { color: var(--success-text); }
+    .card-stat-change.down { color: var(--error-text); }
+
+    /* ─────────────────────────────────────────────
+       08 — BADGES
+    ───────────────────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-sm {
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+
+    .badge-success  { background: var(--success-bg);  color: var(--success-text); }
+    .badge-warning  { background: var(--warning-bg);  color: var(--warning-text); }
+    .badge-error    { background: var(--error-bg);    color: var(--error-text);   }
+    .badge-info     { background: var(--info-bg);     color: var(--info-text);    }
+    .badge-pending  { background: var(--gray-100);    color: var(--gray-600);     }
+    .badge-active   { background: var(--lk-purple-light); color: var(--lk-purple-deep); }
+    .badge-brand    { background: var(--lk-green-light);  color: var(--lk-green);       }
+
+    .badge-dot::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    /* Tag with close */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 8px 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gray-100);
+      color: var(--gray-700);
+      border: 1px solid var(--gray-200);
+    }
+
+    .tag-close {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      color: var(--gray-600);
+      font-size: 10px;
+      cursor: pointer;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .tag-close:hover { background: var(--red); color: #fff; }
+
+    .tag-green  { background: var(--lk-green-light); color: var(--lk-green); border-color: #C0DFD9; }
+    .tag-purple { background: var(--lk-purple-light); color: var(--lk-purple-deep); border-color: #DDD5EA; }
+
+    /* ─────────────────────────────────────────────
+       09 — DIÁLOGOS
+    ───────────────────────────────────────────── */
+    .dialog-backdrop {
+      background: rgba(0,0,0,0.35);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dialog {
+      background: var(--gray-0);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .dialog-sm  { width: 400px; max-width: 100%; }
+    .dialog-md  { width: 560px; max-width: 100%; }
+    .dialog-lg  { width: 720px; max-width: 100%; }
+
+    .dialog-header {
+      padding: var(--space-6) var(--space-6) 0;
+    }
+
+    .dialog-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+      font-size: 18px;
+    }
+
+    .dialog-icon.warn  { background: var(--warning-bg);  color: var(--warning-text); }
+    .dialog-icon.error { background: var(--error-bg);    color: var(--error-text);   }
+    .dialog-icon.info  { background: var(--info-bg);     color: var(--info-text);    }
+
+    .dialog-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--moss-dark);
+      margin-bottom: var(--space-2);
+    }
+
+    .dialog-body {
+      padding: var(--space-4) var(--space-6) var(--space-6);
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .dialog-footer {
+      padding: var(--space-4) var(--space-6);
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-3);
+    }
+
+    /* ─────────────────────────────────────────────
+       10 — NAVEGACIÓN
+    ───────────────────────────────────────────── */
+    .nav-bar {
+      background: var(--gray-0);
+      border-bottom: 1px solid var(--gray-200);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-6);
+      gap: var(--space-6);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--lk-green);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-link:hover { background: var(--gray-100); color: var(--moss-dark); }
+    .nav-link.active { background: var(--moss-dark); color: #fff; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--lk-purple);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .avatar-lg {
+      width: 48px;
+      height: 48px;
+      font-size: 16px;
+    }
+
+    .avatar-sm {
+      width: 24px;
+      height: 24px;
+      font-size: 10px;
+    }
+
+    /* App sidebar nav */
+    .app-sidebar {
+      width: 220px;
+      background: var(--gray-0);
+      border-right: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .app-sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 8px var(--space-4);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      border-radius: 0;
+      transition: background var(--transition), color var(--transition);
+      cursor: pointer;
+    }
+
+    .app-sidebar-link:hover { background: var(--gray-50); color: var(--moss-dark); }
+
+    .app-sidebar-link.active {
+      background: var(--moss-dark);
+      color: #fff;
+    }
+
+    .app-sidebar-link.active .sidebar-icon { color: #fff; }
+
+    .sidebar-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--gray-400);
+    }
+
+    .app-sidebar-link.active .sidebar-icon { color: rgba(255,255,255,0.8); }
+    .app-sidebar-link:hover .sidebar-icon { color: var(--gray-600); }
+
+    /* Breadcrumbs */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .breadcrumb-item { color: var(--gray-500); text-decoration: none; }
+    .breadcrumb-item:hover { color: var(--moss-dark); text-decoration: underline; }
+    .breadcrumb-item.current { color: var(--moss-dark); font-weight: 600; }
+    .breadcrumb-sep { color: var(--gray-300); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 2px;
+      border-bottom: 1.5px solid var(--gray-200);
+      margin-bottom: 0;
+    }
+
+    .tab {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-500);
+      padding: 8px 16px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1.5px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .tab:hover { color: var(--moss-dark); }
+    .tab.active { color: var(--moss-dark); border-bottom-color: var(--moss-dark); font-weight: 600; }
+
+    /* ─────────────────────────────────────────────
+       11 — TABLAS
+    ───────────────────────────────────────────── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .data-table thead tr {
+      background: var(--gray-100);
+      border-bottom: 2px solid var(--gray-200);
+    }
+
+    .data-table tbody tr td {
+      background: #fff;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gray-500);
+      white-space: nowrap;
+    }
+
+    .data-table th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .data-table th.sortable:hover { color: var(--moss-dark); }
+    .data-table th.sorted { color: var(--moss-dark); }
+
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--gray-100);
+      color: var(--moss-dark);
+    }
+
+    .data-table tbody tr:hover td { background: var(--gray-50); }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    .table-wrapper {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-4) var(--space-5);
+      border-top: 1px solid var(--gray-100);
+      justify-content: flex-end;
+    }
+
+    .page-btn {
+      min-width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--gray-600);
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .page-btn:hover { background: var(--gray-100); color: var(--moss-dark); }
+    .page-btn.active { background: var(--moss-dark); color: #fff; border-color: var(--moss-dark); }
+    .page-btn.disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+    /* ─────────────────────────────────────────────
+       12 — BANNERS & ALERTAS
+    ───────────────────────────────────────────── */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .alert-icon { flex-shrink: 0; margin-top: 1px; font-size: 16px; }
+    .alert-body { flex: 1; }
+    .alert-title { font-weight: 600; margin-bottom: 2px; }
+    .alert-close { flex-shrink: 0; cursor: pointer; opacity: 0.5; font-size: 16px; }
+    .alert-close:hover { opacity: 1; }
+
+    .alert-info    { background: var(--info-bg);    border-color: var(--info-border);    color: var(--info-text);    }
+    .alert-success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+    .alert-warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+    .alert-error   { background: var(--error-bg);   border-color: var(--error-border);   color: var(--error-text);   }
+
+    /* Toast */
+    .toast-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--moss-dark);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      box-shadow: var(--shadow-lg);
+      font-size: 14px;
+    }
+
+    .toast-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .toast-body { flex: 1; }
+    .toast-title { font-weight: 600; font-size: 13px; margin-bottom: 2px; }
+    .toast-msg { font-size: 13px; opacity: 0.8; }
+    .toast-close { opacity: 0.5; cursor: pointer; flex-shrink: 0; }
+    .toast-close:hover { opacity: 1; }
+
+    /* Banner */
+    .banner {
+      background: var(--lk-green);
+      color: #fff;
+      padding: 12px var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+
+    .banner-text { flex: 1; }
+    .banner-close { opacity: 0.7; cursor: pointer; }
+    .banner-close:hover { opacity: 1; }
+
+    /* ─────────────────────────────────────────────
+       13 — IMÁGENES & MEDIA
+    ───────────────────────────────────────────── */
+    .img-placeholder {
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-400);
+      font-size: 24px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .img-placeholder.r-sm  { border-radius: var(--radius-sm); }
+    .img-placeholder.r-lg  { border-radius: var(--radius-lg); }
+    .img-placeholder.r-xl  { border-radius: var(--radius-xl); }
+    .img-placeholder.r-full{ border-radius: 50%; }
+
+    .aspect-square { aspect-ratio: 1/1; }
+    .aspect-43     { aspect-ratio: 4/3; }
+    .aspect-169    { aspect-ratio: 16/9; }
+
+    /* Skeleton */
+    @keyframes shimmer {
+      from { background-position: -400px 0; }
+      to   { background-position:  400px 0; }
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.5s infinite linear;
+      border-radius: var(--radius-md);
+    }
+
+    .skeleton-text {
+      height: 14px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skeleton-title {
+      height: 20px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ─────────────────────────────────────────────
+       14 — LOADING & VACÍOS
+    ───────────────────────────────────────────── */
+    .spinner {
+      border-radius: 50%;
+      border-style: solid;
+      border-color: var(--lk-purple-light);
+      border-top-color: var(--lk-purple);
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .spinner-sm { width: 16px; height: 16px; border-width: 2px; }
+    .spinner-md { width: 28px; height: 28px; border-width: 3px; }
+    .spinner-lg { width: 44px; height: 44px; border-width: 4px; }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-12) var(--space-8);
+    }
+
+    .empty-state-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-5);
+      font-size: 28px;
+      color: var(--gray-400);
+    }
+
+    .empty-state-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--moss-dark);
+      margin-bottom: var(--space-2);
+    }
+
+    .empty-state-desc {
+      font-size: 14px;
+      color: var(--gray-500);
+      max-width: 340px;
+      margin: 0 auto var(--space-6);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────────
+       UTILITY
+    ───────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--gray-200);
+      margin: var(--space-6) 0;
+    }
+
+    .text-muted  { color: var(--gray-500); }
+    .text-brand  { color: var(--lk-green); }
+    .text-purple { color: var(--lk-purple-deep); }
+    .font-serif  { font-family: var(--font-serif); }
+    .font-mono   { font-family: var(--font-mono); }
+
+    .icon-container {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-container-green  { background: var(--lk-green-light);  color: var(--lk-green); }
+    .icon-container-purple { background: var(--lk-purple-light); color: var(--lk-purple-deep); }
+    .icon-container-gray   { background: var(--gray-100);        color: var(--gray-600); }
+    .icon-container-sage   { background: var(--lk-sage-light);   color: #5a7248; }
+    .icon-container-circle { border-radius: 50%; }
+  </style>
+</head>
+<body>
+
+<!-- ───────── SIDEBAR ───────── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="sidebar-wordmark">Lokal</span>
+    <span class="sidebar-subtitle">Component Brand Manual</span>
+  </div>
+  <div class="sidebar-nav">
+    <div class="sidebar-group-label">Fundamentos</div>
+    <a href="#s01" class="sidebar-link active"><span class="num">01</span>Filosofía de Color</a>
+    <a href="#s02" class="sidebar-link"><span class="num">02</span>Paleta de Colores</a>
+    <a href="#s03" class="sidebar-link"><span class="num">03</span>Tipografía</a>
+    <a href="#s04" class="sidebar-link"><span class="num">04</span>Espaciado &amp; Layout</a>
+
+    <div class="sidebar-group-label" style="margin-top:12px;">Componentes</div>
+    <a href="#s05" class="sidebar-link"><span class="num">05</span>Botones</a>
+    <a href="#s06" class="sidebar-link"><span class="num">06</span>Formularios</a>
+    <a href="#s07" class="sidebar-link"><span class="num">07</span>Tarjetas</a>
+    <a href="#s08" class="sidebar-link"><span class="num">08</span>Badges &amp; Estados</a>
+    <a href="#s09" class="sidebar-link"><span class="num">09</span>Diálogos &amp; Modales</a>
+    <a href="#s10" class="sidebar-link"><span class="num">10</span>Navegación</a>
+
+    <div class="sidebar-group-label" style="margin-top:12px;">Patrones</div>
+    <a href="#s11" class="sidebar-link"><span class="num">11</span>Tablas</a>
+    <a href="#s12" class="sidebar-link"><span class="num">12</span>Banners &amp; Alertas</a>
+    <a href="#s13" class="sidebar-link"><span class="num">13</span>Imágenes &amp; Media</a>
+    <a href="#s14" class="sidebar-link"><span class="num">14</span>Loading &amp; Vacíos</a>
+    <a href="#s15" class="sidebar-link"><span class="num">15</span>Responsive / Mobile</a>
+  </div>
+</nav>
+
+<!-- ───────── MAIN ───────── -->
+<main class="main">
+<div class="content-area">
+
+  <!-- ══════════════════════════════════════════
+       01 — FILOSOFÍA DE COLOR
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s01">
+    <div class="section-header">
+      <span class="section-num">/ 01</span>
+      <h1 class="section-title">Filosofía de Color</h1>
+    </div>
+    <p class="section-desc">
+      El color de marca Lokal — un verde profundo rico en significado — debe ser tratado como un recurso escaso. Cuando aparece en todas partes pierde su poder. La solución es una jerarquía de color donde los neutros hacen el trabajo pesado y el verde aparece solo en momentos que importan.
+    </p>
+
+    <div class="philosophy-grid">
+      <div class="philosophy-card" style="background:#F1F3F2;">
+        <div class="dot" style="background:#1E2B27;"></div>
+        <span class="ph-role" style="color:#5C706A;">Acción</span>
+        <span class="ph-name" style="color:#1E2B27;">Moss Dark</span>
+        <span class="ph-desc" style="color:#5C706A;">Botones primarios, estados activos, texto de alto contraste. El motor del UI.</span>
+      </div>
+      <div class="philosophy-card" style="background:#F7F5FB;">
+        <div class="dot" style="background:#B1A2CA;"></div>
+        <span class="ph-role" style="color:#6B5B8A;">Acento</span>
+        <span class="ph-name" style="color:#6B5B8A;">Lila</span>
+        <span class="ph-desc" style="color:#6B5B8A;">Focus rings, selección activa, acciones secundarias. Sutil personalidad.</span>
+      </div>
+      <div class="philosophy-card" style="background:#EEF6F5;">
+        <div class="dot" style="background:#00594C;"></div>
+        <span class="ph-role" style="color:#00594C;">Marca</span>
+        <span class="ph-name" style="color:#00594C;">Verde Lokal</span>
+        <span class="ph-desc" style="color:#0A7A66;">Logo, títulos serif, estados activos de negocio, éxito. Reservado.</span>
+      </div>
+      <div class="philosophy-card" style="background:#F8F9F9;">
+        <div class="dot" style="background:#D4DBD8;"></div>
+        <span class="ph-role" style="color:#5C706A;">Estructura</span>
+        <span class="ph-name" style="color:#3D5249;">Neutros</span>
+        <span class="ph-desc" style="color:#5C706A;">Fondos, bordes, divisores, texto secundario. La base silenciosa del 80% del UI.</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="subsection-title">Lo que queremos evitar vs. lo correcto</div>
+    <div class="bad-good">
+      <div class="bad-box">
+        <h4>✗ Sobre-uso del verde</h4>
+        <ul>
+          <li>Todos los botones en verde</li>
+          <li>Bordes de inputs en verde</li>
+          <li>Iconos, links y estados todos en verde</li>
+          <li>Verde como color de hover en nav</li>
+          <li>Spinners, tags, chips todos en verde</li>
+        </ul>
+      </div>
+      <div class="good-box">
+        <h4>✓ Uso equilibrado</h4>
+        <ul>
+          <li>Botón primario en Moss Dark</li>
+          <li>Focus ring en lila suave</li>
+          <li>Verde solo en el logo y títulos de página</li>
+          <li>Nav activo en Moss Dark sólido</li>
+          <li>Spinner en lila, success badge en verde</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       02 — PALETA DE COLORES
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s02">
+    <div class="section-header">
+      <span class="section-num">/ 02</span>
+      <h1 class="section-title">Paleta de Colores</h1>
+    </div>
+    <p class="section-desc">Todos los colores están definidos como CSS custom properties en <code class="token">:root</code>. Usar siempre variables, nunca valores hardcodeados.</p>
+
+    <div class="color-group-label">Neutros — la base del sistema</div>
+    <div class="swatch-row">
+      <div class="swatch"><div class="swatch-color" style="background:#FFFFFF;border:1px solid #E3E7E5;"></div><div class="swatch-info"><div class="swatch-name">White</div><div class="swatch-hex">#FFFFFF</div><div class="swatch-use">Superficies, cards</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F8F9F9;"></div><div class="swatch-info"><div class="swatch-name">Gray 50</div><div class="swatch-hex">#F8F9F9</div><div class="swatch-use">Página bg, hover</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F1F3F2;"></div><div class="swatch-info"><div class="swatch-name">Gray 100</div><div class="swatch-hex">#F1F3F2</div><div class="swatch-use">Table header</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E3E7E5;"></div><div class="swatch-info"><div class="swatch-name">Gray 200</div><div class="swatch-hex">#E3E7E5</div><div class="swatch-use">Bordes default</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#D4DBD8;"></div><div class="swatch-info"><div class="swatch-name">Gray 300</div><div class="swatch-hex">#D4DBD8</div><div class="swatch-use">Input border</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#8F9E99;"></div><div class="swatch-info"><div class="swatch-name">Gray 500</div><div class="swatch-hex">#8F9E99</div><div class="swatch-use">Placeholder</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#5C706A;"></div><div class="swatch-info"><div class="swatch-name">Gray 600</div><div class="swatch-hex">#5C706A</div><div class="swatch-use">Texto secundario</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1E2B27;"></div><div class="swatch-info"><div class="swatch-name">Moss Dark</div><div class="swatch-hex">#1E2B27</div><div class="swatch-use">Texto, botón 1°</div></div></div>
+    </div>
+
+    <div class="color-group-label">Marca Lokal</div>
+    <div class="swatch-row">
+      <div class="swatch"><div class="swatch-color" style="background:#EEF6F5;"></div><div class="swatch-info"><div class="swatch-name">Green Light</div><div class="swatch-hex">#EEF6F5</div><div class="swatch-use">Fondos sutiles</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#0A7A66;"></div><div class="swatch-info"><div class="swatch-name">Green Mid</div><div class="swatch-hex">#0A7A66</div><div class="swatch-use">Hover en brand btn</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#00594C;"></div><div class="swatch-info"><div class="swatch-name">Green (marca)</div><div class="swatch-hex">#00594C</div><div class="swatch-use">Logo, títulos, éxito</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F7F5FB;"></div><div class="swatch-info"><div class="swatch-name">Purple Light</div><div class="swatch-hex">#F7F5FB</div><div class="swatch-use">Fondos selección</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#B1A2CA;"></div><div class="swatch-info"><div class="swatch-name">Purple (acento)</div><div class="swatch-hex">#B1A2CA</div><div class="swatch-use">Focus, selección</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#6B5B8A;"></div><div class="swatch-info"><div class="swatch-name">Purple Deep</div><div class="swatch-hex">#6B5B8A</div><div class="swatch-use">Texto sobre lila</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#9CAF88;"></div><div class="swatch-info"><div class="swatch-name">Sage Green</div><div class="swatch-hex">#9CAF88</div><div class="swatch-use">Tags, fondos</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#D7D2CB;"></div><div class="swatch-info"><div class="swatch-name">Warm Gray</div><div class="swatch-hex">#D7D2CB</div><div class="swatch-use">Bordes cálidos</div></div></div>
+    </div>
+
+    <div class="color-group-label">Semánticos</div>
+    <div class="swatch-row">
+      <div class="swatch"><div class="swatch-color" style="background:#ECFDF5;border:1px solid #6EE7B7;"></div><div class="swatch-info"><div class="swatch-name">Success bg</div><div class="swatch-hex">#ECFDF5</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#065F46;"></div><div class="swatch-info"><div class="swatch-name">Success text</div><div class="swatch-hex">#065F46</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FFFBEB;border:1px solid #F59E0B;"></div><div class="swatch-info"><div class="swatch-name">Warning bg</div><div class="swatch-hex">#FFFBEB</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F59E0B;"></div><div class="swatch-info"><div class="swatch-name">Warning / Amber</div><div class="swatch-hex">#F59E0B</div><div style="font-size:10px;color:var(--gray-400);">tw: amber-400</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#FEF2F2;border:1px solid #FCA5A5;"></div><div class="swatch-info"><div class="swatch-name">Error bg</div><div class="swatch-hex">#FEF2F2</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#DC2626;"></div><div class="swatch-info"><div class="swatch-name">Error / Red</div><div class="swatch-hex">#DC2626</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#EFF6FF;border:1px solid #93C5FD;"></div><div class="swatch-info"><div class="swatch-name">Info bg</div><div class="swatch-hex">#EFF6FF</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1E40AF;"></div><div class="swatch-info"><div class="swatch-name">Info text</div><div class="swatch-hex">#1E40AF</div></div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       03 — TIPOGRAFÍA
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s03">
+    <div class="section-header">
+      <span class="section-num">/ 03</span>
+      <h1 class="section-title">Tipografía</h1>
+    </div>
+    <p class="section-desc">Dos familias. Una para identidad de marca, una para el UI. Nunca mezclar fuera de sus roles.</p>
+
+    <div class="rule-box">
+      <strong>DM Serif Display</strong>
+      Exclusivo para títulos de <em>página</em> y <em>sección principal</em> — los H1/H2 que dan identidad a una pantalla. En verde Lokal <code style="background:rgba(0,89,76,0.1);padding:1px 5px;border-radius:3px;">#00594C</code> sobre fondos claros. <strong>No en panel titles, modal titles, table headers ni cualquier heading de nivel UI</strong> — esos van en Moss Dark con Source Sans.
+    </div>
+
+    <div class="rule-box" style="background:var(--lk-purple-light);border-left-color:var(--lk-purple);color:var(--lk-purple-deep);">
+      <strong>Source Sans 3</strong>
+      Todo el UI: panel titles, modal titles, labels, body, botones, nav, tablas, formularios. En Moss Dark <code style="background:rgba(30,43,39,0.08);padding:1px 5px;border-radius:3px;">#1E2B27</code> o escala de grises según jerarquía. Nunca en verde — verde es solo identidad de marca.
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-8);">Jerarquía de color de texto</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">La escala de grises hace el trabajo pesado. El verde aparece únicamente en los títulos de página con DM Serif — en ningún otro texto.</p>
+
+    <div style="background:var(--gray-0);border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:var(--space-6);">
+
+      <!-- Row 1: Page title -->
+      <div style="display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--gray-100);">
+        <div style="padding:16px 20px;border-right:1px solid var(--gray-100);">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-bottom:4px;">Página / sección principal</div>
+          <code style="font-family:var(--font-mono);font-size:12px;color:var(--lk-green);">#00594C</code>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:3px;">DM Serif Display</div>
+        </div>
+        <div style="padding:16px 20px;display:flex;align-items:center;gap:16px;">
+          <div style="width:4px;align-self:stretch;background:var(--lk-green);border-radius:2px;flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:var(--font-serif);font-size:28px;color:var(--lk-green);line-height:1.1;">Gestión de Órdenes</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Solo aquí. Título que da identidad a la pantalla completa.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Panel / UI heading -->
+      <div style="display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--gray-100);">
+        <div style="padding:16px 20px;border-right:1px solid var(--gray-100);">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-bottom:4px;">Panel title / modal title</div>
+          <code style="font-family:var(--font-mono);font-size:12px;color:var(--moss-dark);">#1E2B27</code>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:3px;">Source Sans 3 700</div>
+        </div>
+        <div style="padding:16px 20px;display:flex;align-items:center;gap:16px;">
+          <div style="width:4px;align-self:stretch;background:var(--moss-dark);border-radius:2px;flex-shrink:0;"></div>
+          <div>
+            <div style="font-size:18px;font-weight:700;color:var(--moss-dark);line-height:1.2;">Detalle de Sub-Orden · Filtros · Editar producto</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Cards, modales, drawers, secciones de formulario.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Body / primary UI text -->
+      <div style="display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--gray-100);">
+        <div style="padding:16px 20px;border-right:1px solid var(--gray-100);">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-bottom:4px;">Body / texto primario UI</div>
+          <code style="font-family:var(--font-mono);font-size:12px;color:var(--moss-dark);">#1E2B27</code>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:3px;">Source Sans 3 400</div>
+        </div>
+        <div style="padding:16px 20px;display:flex;align-items:center;gap:16px;">
+          <div style="width:4px;align-self:stretch;background:var(--moss-dark);border-radius:2px;flex-shrink:0;"></div>
+          <div>
+            <div style="font-size:15px;color:var(--moss-dark);line-height:1.5;">Nombre del producto, nombre del maker, precio, estado de la orden, texto de botones.</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Todo lo que el usuario lee y actúa sobre ello.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Secondary text -->
+      <div style="display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--gray-100);">
+        <div style="padding:16px 20px;border-right:1px solid var(--gray-100);">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-bottom:4px;">Texto secundario</div>
+          <code style="font-family:var(--font-mono);font-size:12px;color:var(--gray-600);">#5C706A</code>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:3px;">Source Sans 3 400</div>
+        </div>
+        <div style="padding:16px 20px;display:flex;align-items:center;gap:16px;">
+          <div style="width:4px;align-self:stretch;background:var(--gray-600);border-radius:2px;flex-shrink:0;"></div>
+          <div>
+            <div style="font-size:15px;color:var(--gray-600);line-height:1.5;">Descripción de producto, helper text de formularios, subtítulos de cards, texto de placeholder.</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Información de soporte. No compite con el texto primario.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 5: Metadata -->
+      <div style="display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--gray-100);">
+        <div style="padding:16px 20px;border-right:1px solid var(--gray-100);">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-bottom:4px;">Metadata / caps labels</div>
+          <code style="font-family:var(--font-mono);font-size:12px;color:var(--gray-500);">#8F9E99</code>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:3px;">Source Sans 3 400 / 700 caps</div>
+        </div>
+        <div style="padding:16px 20px;display:flex;align-items:center;gap:16px;">
+          <div style="width:4px;align-self:stretch;background:var(--gray-500);border-radius:2px;flex-shrink:0;"></div>
+          <div>
+            <div style="font-size:13px;color:var(--gray-500);line-height:1.5;">Fechas · IDs · SKU-0034 · Hace 3 días</div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-top:6px;">PRODUCTOS &nbsp;·&nbsp; ESTADO &nbsp;·&nbsp; MONTO TOTAL</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Table headers, timestamps, IDs técnicos, labels de sección.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 6: Disabled -->
+      <div style="display:grid;grid-template-columns:220px 1fr;">
+        <div style="padding:16px 20px;border-right:1px solid var(--gray-100);">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gray-500);margin-bottom:4px;">Deshabilitado</div>
+          <code style="font-family:var(--font-mono);font-size:12px;color:var(--gray-400);">#C6CFCB</code>
+          <div style="font-size:12px;color:var(--gray-500);margin-top:3px;">Cualquier fuente</div>
+        </div>
+        <div style="padding:16px 20px;display:flex;align-items:center;gap:16px;">
+          <div style="width:4px;align-self:stretch;background:var(--gray-400);border-radius:2px;flex-shrink:0;"></div>
+          <div>
+            <div style="font-size:15px;color:var(--gray-400);line-height:1.5;">Guardar cambios &nbsp;·&nbsp; Campo no editable &nbsp;·&nbsp; Acción no disponible</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px;">Inputs, botones y texto fuera de contexto interactivo.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rule-box" style="background:#FFF8E6;border-left-color:#F59E0B;">
+      <strong style="color:#92400E;">Regla de oro del texto</strong>
+      <span style="color:#78350F;">Verde solo en DM Serif + título de página. <strong>Nunca</strong> en panel titles, labels, body, helper text, links ni metadata. Si dudas, usa Moss Dark <code style="background:rgba(30,43,39,0.1);padding:1px 5px;border-radius:3px;">#1E2B27</code>.</span>
+    </div>
+
+    <div class="subsection-title">Escala — DM Serif Display</div>
+    <div style="background:var(--gray-0);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:var(--space-6);">
+      <div class="type-scale-row">
+        <div class="type-meta">display / 40px</div>
+        <div class="type-sample-serif" style="font-size:40px;line-height:1.1;">Lokal B2B Platform</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">h1 / 32px</div>
+        <div class="type-sample-serif" style="font-size:32px;line-height:1.2;">Gestión de Órdenes</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">h2 / 26px</div>
+        <div class="type-sample-serif" style="font-size:26px;line-height:1.3;">Resumen del Período</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">h3 / 22px</div>
+        <div class="type-sample-serif" style="font-size:22px;line-height:1.35;">Detalle de Sub-Orden</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">h3 italic / 22px</div>
+        <div class="type-sample-serif" style="font-size:22px;line-height:1.35;font-style:italic;">Confirmar acción</div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Escala — Source Sans 3 (UI)</div>
+    <div style="background:var(--gray-0);border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:var(--space-6);">
+      <div class="type-scale-row">
+        <div class="type-meta">text-xl / 20px 700</div>
+        <div class="type-sample-sans" style="font-size:20px;font-weight:700;">Panel title</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">text-lg / 17px 600</div>
+        <div class="type-sample-sans" style="font-size:17px;font-weight:600;">Section heading</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">text-base / 15px 400</div>
+        <div class="type-sample-sans" style="font-size:15px;">Body copy — lorem ipsum dolor sit amet consectetur adipiscing elit.</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">text-sm / 13px 400</div>
+        <div class="type-sample-sans" style="font-size:13px;color:var(--gray-600);">Metadata, labels, secondary text</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">text-xs / 11px 700 caps</div>
+        <div class="type-sample-sans" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);">Section Label / Category</div>
+      </div>
+      <div class="type-scale-row">
+        <div class="type-meta">mono / 12px</div>
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--gray-700);">SKU-0034 · #A1B2C3 · 2024-01-15</div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-8);">Escala responsiva — por breakpoint</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">Los tamaños de tipografía escalan con el viewport. La columna "Mobile" es el estilo base (sin prefijo); las columnas siguientes sobreescriben con <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">md:</code> y <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">lg:</code>.</p>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Rol</th>
+            <th>Mobile (&lt;768px)</th>
+            <th>md: (768px+)</th>
+            <th>lg: (1024px+)</th>
+            <th>Tailwind</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;">Page title (serif)</td>
+            <td>26px / lh 1.2</td>
+            <td>32px / lh 1.15</td>
+            <td>40px / lh 1.1</td>
+            <td><code style="font-family:var(--font-mono);font-size:11px;">text-2xl md:text-3xl lg:text-4xl</code></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;">Section heading (serif)</td>
+            <td>20px / lh 1.3</td>
+            <td>24px / lh 1.25</td>
+            <td>26px / lh 1.2</td>
+            <td><code style="font-family:var(--font-mono);font-size:11px;">text-xl md:text-2xl lg:text-[26px]</code></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;">Panel title (sans 700)</td>
+            <td>16px</td>
+            <td>18px</td>
+            <td>20px</td>
+            <td><code style="font-family:var(--font-mono);font-size:11px;">text-base md:text-lg lg:text-xl</code></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;">Body / UI text</td>
+            <td>15px</td>
+            <td>15px</td>
+            <td>15px</td>
+            <td><code style="font-family:var(--font-mono);font-size:11px;">text-[15px]</code> (fijo)</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;">Buttons / labels</td>
+            <td style="color:var(--lk-green);font-weight:600;">16px (iOS min)</td>
+            <td>14px</td>
+            <td>14px</td>
+            <td><code style="font-family:var(--font-mono);font-size:11px;">text-base md:text-sm</code></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;">Input text</td>
+            <td style="color:var(--lk-green);font-weight:600;">16px (iOS min)</td>
+            <td>14px</td>
+            <td>14px</td>
+            <td><code style="font-family:var(--font-mono);font-size:11px;">text-base md:text-sm</code></td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;">Metadata / secondary</td>
+            <td>13px</td>
+            <td>13px</td>
+            <td>13px</td>
+            <td><code style="font-family:var(--font-mono);font-size:11px;">text-sm</code> (fijo)</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;">Caps label (table th)</td>
+            <td>11px 700 caps</td>
+            <td>11px 700 caps</td>
+            <td>11px 700 caps</td>
+            <td><code style="font-family:var(--font-mono);font-size:11px;">text-xs font-bold uppercase</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:var(--space-3);background:var(--lk-green-light);border:1px solid var(--success-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:12px;color:var(--success-text);">
+      <strong>Regla iOS:</strong> inputs y botones activos necesitan font-size ≥ 16px en mobile para evitar el auto-zoom de Safari. En desktop reducir a 14px con <code style="font-family:var(--font-mono);">md:text-sm</code>.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       04 — ESPACIADO & LAYOUT
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s04">
+    <div class="section-header">
+      <span class="section-num">/ 04</span>
+      <h1 class="section-title">Espaciado &amp; Layout</h1>
+    </div>
+    <p class="section-desc">Grid de 4px. Usar siempre múltiplos de 4. El salto principal en UIs densos es 8px; en layouts respirados, 24–32px.</p>
+
+    <div class="demo-box" style="padding:var(--space-6);">
+      <div class="spacing-row"><span class="spacing-label">--space-1</span><div class="spacing-bar" style="width:4px;"></div><span class="spacing-px">4px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Tight gaps entre iconos e íconos inline</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-2</span><div class="spacing-bar" style="width:8px;"></div><span class="spacing-px">8px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Gap en badges, inline elements</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-3</span><div class="spacing-bar" style="width:12px;"></div><span class="spacing-px">12px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Gap en botones icon+text</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-4</span><div class="spacing-bar" style="width:16px;"></div><span class="spacing-px">16px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Padding interno de cards pequeñas, filas de tabla</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-5</span><div class="spacing-bar" style="width:20px;"></div><span class="spacing-px">20px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Espaciado modesto entre grupos</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-6</span><div class="spacing-bar" style="width:24px;"></div><span class="spacing-px">24px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Padding de cards, secciones de formulario</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-8</span><div class="spacing-bar" style="width:32px;"></div><span class="spacing-px">32px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Separación entre grupos de contenido</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-12</span><div class="spacing-bar" style="width:48px;"></div><span class="spacing-px">48px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Top padding de secciones de página</span></div>
+      <div class="spacing-row"><span class="spacing-label">--space-16</span><div class="spacing-bar" style="width:64px;"></div><span class="spacing-px">64px</span><span style="font-size:12px;color:var(--gray-400);margin-left:12px;">Separación entre secciones mayores</span></div>
+    </div>
+
+    <div class="subsection-title">Border Radius</div>
+    <div class="radius-demo">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="radius-box" style="border-radius:4px;"><span class="r-name">sm</span><span class="r-val">4px</span></div>
+        <span style="font-size:11px;color:var(--gray-500);">Badges, tags</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="radius-box" style="border-radius:8px;"><span class="r-name">md</span><span class="r-val">8px</span></div>
+        <span style="font-size:11px;color:var(--gray-500);">Botones, inputs</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="radius-box" style="border-radius:12px;"><span class="r-name">lg</span><span class="r-val">12px</span></div>
+        <span style="font-size:11px;color:var(--gray-500);">Cards, modales</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="radius-box" style="border-radius:16px;"><span class="r-name">xl</span><span class="r-val">16px</span></div>
+        <span style="font-size:11px;color:var(--gray-500);">Modales grandes</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div class="radius-box" style="border-radius:9999px;width:80px;"><span class="r-name">pill</span><span class="r-val">9999px</span></div>
+        <span style="font-size:11px;color:var(--gray-500);">Badges pill</span>
+      </div>
+    </div>
+
+    <div class="subsection-title">Anchos máximos</div>
+    <div class="demo-box" style="overflow:hidden;padding:0;">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:12px;font-size:13px;">
+        <div style="height:8px;background:var(--lk-green);border-radius:4px;width:100%;max-width:320px;"></div>
+        <span style="color:var(--gray-500);flex-shrink:0;">prose · 640px</span>
+      </div>
+      <div style="padding:12px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:12px;font-size:13px;">
+        <div style="height:8px;background:var(--lk-purple);border-radius:4px;width:100%;max-width:560px;"></div>
+        <span style="color:var(--gray-500);flex-shrink:0;">content · 900px</span>
+      </div>
+      <div style="padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:13px;">
+        <div style="height:8px;background:var(--gray-300);border-radius:4px;width:100%;"></div>
+        <span style="color:var(--gray-500);flex-shrink:0;">full · 100%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       05 — BOTONES
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s05">
+    <div class="section-header">
+      <span class="section-num">/ 05</span>
+      <h1 class="section-title">Botones</h1>
+    </div>
+    <p class="section-desc">La jerarquía visual de los botones comunica importancia de acción. Máximo un botón <strong>primario</strong> por vista. El verde de marca se reserva para acciones con significado especial (publicar, activar, confirmar negocio).</p>
+
+    <div class="subsection-title">Jerarquía de variantes</div>
+    <div class="demo-box">
+      <div style="margin-bottom:var(--space-5);">
+        <div class="demo-label">1° — Primario · Acción principal de la vista</div>
+        <div class="flex-row">
+          <button class="btn btn-primary btn-md">Confirmar orden</button>
+          <button class="btn btn-primary btn-md" disabled>Confirmar orden</button>
+          <button class="btn btn-primary btn-md btn-loading">Cargando</button>
+        </div>
+      </div>
+      <div class="divider" style="margin:16px 0;"></div>
+      <div style="margin-bottom:var(--space-5);">
+        <div class="demo-label">2° — Secundario · Alternativa a la principal</div>
+        <div class="flex-row">
+          <button class="btn btn-secondary btn-md">Guardar borrador</button>
+          <button class="btn btn-secondary btn-md btn-loading">Guardando</button>
+        </div>
+      </div>
+      <div class="divider" style="margin:16px 0;"></div>
+      <div style="margin-bottom:var(--space-5);">
+        <div class="demo-label">3° — Marca · Solo para acciones de alto valor de negocio</div>
+        <div class="flex-row">
+          <button class="btn btn-brand btn-md">Publicar catálogo</button>
+          <button class="btn btn-purple btn-md">Compartir link</button>
+        </div>
+      </div>
+      <div class="divider" style="margin:16px 0;"></div>
+      <div style="margin-bottom:var(--space-5);">
+        <div class="demo-label">4° — Ghost · Acciones terciarias o de menor peso</div>
+        <div class="flex-row">
+          <button class="btn btn-ghost btn-md">Exportar</button>
+          <button class="btn btn-ghost btn-md">Filtrar</button>
+          <button class="btn btn-text btn-md">Ver detalle →</button>
+        </div>
+      </div>
+      <div class="divider" style="margin:16px 0;"></div>
+      <div>
+        <div class="demo-label">Peligro · Acciones destructivas</div>
+        <div class="flex-row">
+          <button class="btn btn-danger btn-md">Eliminar producto</button>
+          <button class="btn btn-danger btn-md btn-loading">Eliminando</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Tamaños</div>
+    <div class="demo-box">
+      <div class="flex-row" style="align-items:center;">
+        <button class="btn btn-primary btn-sm">Small · 32px</button>
+        <button class="btn btn-primary btn-md">Medium · 40px</button>
+        <button class="btn btn-primary btn-lg">Large · 48px</button>
+      </div>
+    </div>
+
+    <div class="subsection-title">Variantes con icono</div>
+    <div class="demo-box">
+      <div class="flex-row">
+        <button class="btn btn-primary btn-md">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Agregar producto
+        </button>
+        <button class="btn btn-ghost btn-md">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+          Exportar
+        </button>
+        <button class="btn btn-ghost btn-md btn-icon-only" title="Configuración">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+        <button class="btn btn-secondary btn-sm btn-icon-only" title="Editar">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       06 — FORMULARIOS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s06">
+    <div class="section-header">
+      <span class="section-num">/ 06</span>
+      <h1 class="section-title">Formularios</h1>
+    </div>
+    <p class="section-desc">El focus ring en <strong>lila</strong> (no verde) unifica toda la interactividad de formularios. Labels siempre visibles, nunca reemplazados por placeholders.</p>
+
+    <div class="grid-2" style="gap:var(--space-6);">
+      <div class="demo-box" style="display:flex;flex-direction:column;gap:var(--space-5);">
+        <div class="form-group">
+          <label class="form-label">Nombre del producto <span class="required">*</span></label>
+          <input class="form-input" type="text" placeholder="ej. Camiseta de lino natural" />
+          <span class="form-helper">Máximo 80 caracteres.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Categoría</label>
+          <select class="form-select">
+            <option>Seleccionar categoría...</option>
+            <option>Ropa mujer</option>
+            <option>Ropa hombre</option>
+            <option>Accesorios</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Buscar</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            </span>
+            <input class="form-input" type="search" placeholder="Buscar por nombre o SKU..." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Descripción</label>
+          <textarea class="form-textarea" placeholder="Describe el producto..."></textarea>
+          <span class="form-helper">Aparecerá en el catálogo de la tienda.</span>
+        </div>
+      </div>
+
+      <div class="demo-box" style="display:flex;flex-direction:column;gap:var(--space-5);">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input is-error" type="email" value="usuario@" />
+          <span class="form-error">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Ingresa un email válido.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">RUT empresa</label>
+          <input class="form-input is-success" type="text" value="76.543.210-K" />
+          <span class="form-success-msg">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            RUT válido y verificado.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Precio (deshabilitado)</label>
+          <input class="form-input" type="text" value="$12.500" disabled />
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+          <div class="form-label">Opciones de envío</div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="c1" checked />
+            <label for="c1">Envío a domicilio</label>
+          </div>
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="c2" />
+            <label for="c2">Retiro en tienda</label>
+          </div>
+          <div class="radio-wrapper" style="margin-top:8px;">
+            <input type="radio" id="r1" name="tipo" checked />
+            <label for="r1">Nacional</label>
+          </div>
+          <div class="radio-wrapper">
+            <input type="radio" id="r2" name="tipo" />
+            <label for="r2">Internacional</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       07 — TARJETAS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s07">
+    <div class="section-header">
+      <span class="section-num">/ 07</span>
+      <h1 class="section-title">Tarjetas</h1>
+    </div>
+    <p class="section-desc">Cuatro patrones de card. El stripe de acento usa lila (no verde) para no competir con el color de marca. Las cards no tienen sombra por defecto — aparece solo en hover.</p>
+
+    <div class="subsection-title">List Card — items en listas</div>
+    <div class="demo-box" style="padding:0;overflow:hidden;">
+      <div class="card card-list" style="border:none;border-bottom:1px solid var(--gray-100);border-radius:0;">
+        <div class="card-list-img">🧥</div>
+        <div class="card-list-body">
+          <div class="card-list-title">Chaqueta de lana merino — Camel / Talla M</div>
+          <div class="card-list-sub">SKU-0034 · Stock: 12 unidades · $45.000</div>
+        </div>
+        <div class="card-list-action">
+          <span class="badge badge-success badge-dot">Activo</span>
+        </div>
+      </div>
+      <div class="card card-list" style="border:none;border-bottom:1px solid var(--gray-100);border-radius:0;">
+        <div class="card-list-img">👗</div>
+        <div class="card-list-body">
+          <div class="card-list-title">Vestido floral seda · Blanco / Talla S</div>
+          <div class="card-list-sub">SKU-0051 · Stock: 0 unidades · $67.000</div>
+        </div>
+        <div class="card-list-action">
+          <span class="badge badge-error badge-dot">Sin stock</span>
+        </div>
+      </div>
+      <div class="card card-list" style="border:none;border-radius:0;">
+        <div class="card-list-img">👔</div>
+        <div class="card-list-body">
+          <div class="card-list-title">Camisa oxford slim fit · Azul / Talla L</div>
+          <div class="card-list-sub">SKU-0078 · Stock: 5 unidades · $38.000</div>
+        </div>
+        <div class="card-list-action">
+          <span class="badge badge-warning badge-dot">Bajo stock</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Detail Card — con stripe y footer de acciones</div>
+    <div class="grid-2" style="margin-top:var(--space-3);">
+      <div class="card card-detail">
+        <div class="card-detail-body">
+          <div class="card-detail-title">Sub-Orden #3421</div>
+          <div class="card-detail-meta">Taller Vistiendo · Enviada el 12/01/2025</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge badge-info">En tránsito</span>
+            <span class="badge badge-pending">Factura pendiente</span>
+          </div>
+        </div>
+        <div class="card-detail-footer">
+          <button class="btn btn-ghost btn-sm">Ver detalle</button>
+          <button class="btn btn-primary btn-sm">Gestionar</button>
+        </div>
+      </div>
+      <div class="card card-detail" style="--card-stripe:var(--lk-green);">
+        <div class="card-detail-body" style="padding-left:calc(var(--space-6) + 3px);">
+          <div class="card-detail-title">Orden #8892 — Completada</div>
+          <div class="card-detail-meta">Tienda La Moda · $124.500 · 3 sub-órdenes</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge badge-success badge-dot">Pagada</span>
+            <span class="badge badge-success">Entregada</span>
+          </div>
+        </div>
+        <div class="card-detail-footer">
+          <button class="btn btn-text btn-sm">Descargar factura</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:var(--space-3);">
+      <div class="card card-detail" style="--card-stripe:var(--yellow);">
+        <div class="card-detail-body" style="padding-left:calc(var(--space-6) + 3px);">
+          <div class="card-detail-title">Sub-Orden #3422 — Pendiente</div>
+          <div class="card-detail-meta">Taller Sur · Esperando confirmación de pago</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge badge-warning badge-dot">Pendiente pago</span>
+          </div>
+        </div>
+        <div class="card-detail-footer">
+          <button class="btn btn-ghost btn-sm">Ver detalle</button>
+          <button class="btn btn-primary btn-sm">Gestionar</button>
+        </div>
+      </div>
+      <div class="card card-detail" style="--card-stripe:var(--red);">
+        <div class="card-detail-body" style="padding-left:calc(var(--space-6) + 3px);">
+          <div class="card-detail-title">Sub-Orden #3419 — Rechazada</div>
+          <div class="card-detail-meta">Maker Textil Norte · Sin stock disponible</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge badge-error badge-dot">Rechazada</span>
+          </div>
+        </div>
+        <div class="card-detail-footer">
+          <button class="btn btn-ghost btn-sm">Ver detalle</button>
+          <button class="btn btn-danger btn-sm">Cancelar orden</button>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--gray-400);margin-top:var(--space-2);">Stripe colors: <strong style="color:var(--lk-purple);">lila</strong> = en revisión · <strong style="color:var(--lk-green);">verde</strong> = completada · <strong style="color:var(--yellow);">amarillo</strong> = pendiente · <strong style="color:var(--red);">rojo</strong> = rechazada</p>
+
+    <div class="subsection-title">Product Card — grillas de catálogo</div>
+    <div class="grid-4" style="margin-top:var(--space-3);">
+      <div class="card card-product">
+        <div class="card-product-img">🧥</div>
+        <div class="card-product-body">
+          <div class="card-product-name">Chaqueta Merino</div>
+          <div class="card-product-sku">SKU-0034</div>
+          <div class="card-product-price">$45.000 <span class="card-product-price-sub">/ mayoreo</span></div>
+        </div>
+      </div>
+      <div class="card card-product">
+        <div class="card-product-img">👗</div>
+        <div class="card-product-body">
+          <div class="card-product-name">Vestido Floral</div>
+          <div class="card-product-sku">SKU-0051</div>
+          <div class="card-product-price">$67.000 <span class="card-product-price-sub">/ mayoreo</span></div>
+        </div>
+      </div>
+      <div class="card card-product">
+        <div class="card-product-img">👔</div>
+        <div class="card-product-body">
+          <div class="card-product-name">Camisa Oxford</div>
+          <div class="card-product-sku">SKU-0078</div>
+          <div class="card-product-price">$38.000 <span class="card-product-price-sub">/ mayoreo</span></div>
+        </div>
+      </div>
+      <div class="card card-product">
+        <div class="card-product-img">🧣</div>
+        <div class="card-product-body">
+          <div class="card-product-name">Bufanda Alpaca</div>
+          <div class="card-product-sku">SKU-0112</div>
+          <div class="card-product-price">$22.000 <span class="card-product-price-sub">/ mayoreo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Stat Card — métricas y KPIs</div>
+    <div class="grid-3" style="margin-top:var(--space-3);">
+      <div class="card card-stat">
+        <div class="card-stat-label">Ventas del mes</div>
+        <div class="card-stat-value">$4.2M</div>
+        <div class="card-stat-change up">↑ 12% vs. mes anterior</div>
+      </div>
+      <div class="card card-stat">
+        <div class="card-stat-label">Órdenes activas</div>
+        <div class="card-stat-value">84</div>
+        <div class="card-stat-change down">↓ 3% vs. mes anterior</div>
+      </div>
+      <div class="card card-stat">
+        <div class="card-stat-label">Tiendas conectadas</div>
+        <div class="card-stat-value">231</div>
+        <div class="card-stat-change up">↑ 8 nuevas este mes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       08 — BADGES & ESTADOS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s08">
+    <div class="section-header">
+      <span class="section-num">/ 08</span>
+      <h1 class="section-title">Badges &amp; Estados</h1>
+    </div>
+    <p class="section-desc">Los badges comunican estado, no decoran. Usar siempre el color correcto para su semántica. El badge verde de marca se reserva para estados activos de negocio (publicado, activo, verificado).</p>
+
+    <div class="subsection-title">Badges de estado — tamaño normal</div>
+    <div class="demo-box">
+      <div class="flex-row">
+        <span class="badge badge-success badge-dot">Confirmada</span>
+        <span class="badge badge-warning badge-dot">Pendiente</span>
+        <span class="badge badge-error badge-dot">Rechazada</span>
+        <span class="badge badge-info badge-dot">En tránsito</span>
+        <span class="badge badge-pending badge-dot">Borrador</span>
+        <span class="badge badge-active badge-dot">En revisión</span>
+        <span class="badge badge-brand badge-dot">Publicado</span>
+      </div>
+    </div>
+
+    <div class="subsection-title">Badges sin dot — para textos cortos</div>
+    <div class="demo-box">
+      <div class="flex-row">
+        <span class="badge badge-success">Pagada</span>
+        <span class="badge badge-warning">Factura pendiente</span>
+        <span class="badge badge-error">Sin stock</span>
+        <span class="badge badge-info">Nueva</span>
+        <span class="badge badge-active">Beta</span>
+        <span class="badge badge-brand">Mayoreo</span>
+        <span class="badge badge-pending">Inactivo</span>
+      </div>
+    </div>
+
+    <div class="subsection-title">Badges sm — en tablas y listas densas</div>
+    <div class="demo-box">
+      <div class="flex-row">
+        <span class="badge badge-sm badge-success badge-dot">Enviado</span>
+        <span class="badge badge-sm badge-warning badge-dot">Pendiente</span>
+        <span class="badge badge-sm badge-error badge-dot">Error</span>
+        <span class="badge badge-sm badge-brand">Activo</span>
+        <span class="badge badge-sm badge-pending">Archivado</span>
+      </div>
+    </div>
+
+    <div class="subsection-title">Tags con close — filtros activos</div>
+    <div class="demo-box">
+      <div class="flex-row">
+        <span class="tag">Ropa mujer <span class="tag-close">×</span></span>
+        <span class="tag tag-green">Verde Lokal <span class="tag-close" style="background:rgba(0,89,76,0.2);color:var(--lk-green);">×</span></span>
+        <span class="tag tag-purple">Talla M <span class="tag-close" style="background:rgba(107,91,138,0.2);color:var(--lk-purple-deep);">×</span></span>
+        <span class="tag">Stock &gt; 10 <span class="tag-close">×</span></span>
+      </div>
+    </div>
+
+    <div class="subsection-title">Icon containers</div>
+    <div class="demo-box">
+      <div class="flex-row">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="icon-container icon-container-green">📦</div>
+          <span style="font-size:11px;color:var(--gray-500);">green</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="icon-container icon-container-purple">🔗</div>
+          <span style="font-size:11px;color:var(--gray-500);">purple</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="icon-container icon-container-sage">🌿</div>
+          <span style="font-size:11px;color:var(--gray-500);">sage</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="icon-container icon-container-gray">⚙️</div>
+          <span style="font-size:11px;color:var(--gray-500);">gray</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+          <div class="icon-container icon-container-green icon-container-circle">✓</div>
+          <span style="font-size:11px;color:var(--gray-500);">circle</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       09 — DIÁLOGOS & MODALES
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s09">
+    <div class="section-header">
+      <span class="section-num">/ 09</span>
+      <h1 class="section-title">Diálogos &amp; Modales</h1>
+    </div>
+    <p class="section-desc">Los títulos usan DM Serif Display. Botones alineados a la derecha, no full-width. El confirm usa el botón apropiado según el tipo de acción.</p>
+
+    <div class="subsection-title">Diálogo de confirmación — sm (400px)</div>
+    <div class="dialog-backdrop">
+      <div class="dialog dialog-sm">
+        <div class="dialog-header">
+          <div class="dialog-icon warn">⚠️</div>
+          <div class="dialog-title">Confirmar despacho</div>
+        </div>
+        <div class="dialog-body">
+          Estás a punto de marcar la Sub-Orden <strong>#3421</strong> como despachada. Esta acción notificará al comprador y no puede deshacerse.
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-ghost btn-md">Cancelar</button>
+          <button class="btn btn-primary btn-md">Confirmar despacho</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">Diálogo destructivo — acción de eliminar</div>
+    <div class="dialog-backdrop">
+      <div class="dialog dialog-sm">
+        <div class="dialog-header">
+          <div class="dialog-icon error">🗑️</div>
+          <div class="dialog-title">Eliminar producto</div>
+        </div>
+        <div class="dialog-body">
+          Eliminarás <strong>Chaqueta Merino / Camel M</strong> permanentemente. Esta acción no puede deshacerse y el producto será eliminado del catálogo.
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-ghost btn-md">Cancelar</button>
+          <button class="btn btn-danger btn-md">Eliminar producto</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">Modal con formulario — md (560px)</div>
+    <div class="dialog-backdrop" style="border-radius:var(--radius-lg);">
+      <div class="dialog dialog-md">
+        <div class="dialog-header" style="padding-bottom:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:var(--space-4);border-bottom:1px solid var(--gray-100);">
+            <div class="dialog-title" style="margin:0;">Agregar dirección</div>
+            <button class="btn btn-ghost btn-sm btn-icon-only">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="dialog-body" style="display:flex;flex-direction:column;gap:var(--space-4);">
+          <div class="grid-2" style="gap:var(--space-4);">
+            <div class="form-group">
+              <label class="form-label">Calle <span class="required">*</span></label>
+              <input class="form-input" type="text" placeholder="Av. Providencia 1234" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Número</label>
+              <input class="form-input" type="text" placeholder="Depto 502" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Comuna <span class="required">*</span></label>
+            <select class="form-select">
+              <option>Seleccionar comuna...</option>
+              <option>Providencia</option>
+              <option>Las Condes</option>
+              <option>Santiago</option>
+            </select>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-ghost btn-md">Cancelar</button>
+          <button class="btn btn-primary btn-md">Guardar dirección</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       10 — NAVEGACIÓN
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s10">
+    <div class="section-header">
+      <span class="section-num">/ 10</span>
+      <h1 class="section-title">Navegación</h1>
+    </div>
+    <p class="section-desc">El estado activo en navegación siempre en Moss Dark sólido. El logo y la wordmark siempre en verde Lokal. Nunca fondo verde en navegación.</p>
+
+    <div class="subsection-title">Top Navigation Bar</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-3);">Dos filas: logo + búsqueda global + íconos arriba, links de sección abajo. La búsqueda global es el componente <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">GlobalSearchBar</code> ya implementado en <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">the-header.vue</code>.</p>
+    <div style="border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;">
+      <!-- Row 1: logo + search + icons -->
+      <div style="display:flex;align-items:center;gap:var(--space-4);padding:10px 20px;border-bottom:1px solid var(--gray-100);background:#fff;">
+        <a href="#" class="nav-logo" style="flex-shrink:0;">Lokal</a>
+        <!-- Global search bar -->
+        <div style="flex:1;max-width:480px;position:relative;">
+          <svg style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--gray-400);" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Buscar órdenes, tiendas, productos…" style="width:100%;height:36px;padding:0 12px 0 32px;border:1px solid var(--gray-200);border-radius:var(--radius-md);font-family:var(--font-sans);font-size:14px;color:var(--moss-dark);background:var(--gray-50);outline:none;" />
+        </div>
+        <!-- Icons right -->
+        <div style="display:flex;align-items:center;gap:var(--space-2);margin-left:auto;flex-shrink:0;">
+          <button class="btn btn-ghost btn-sm btn-icon-only" title="Notificaciones">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </button>
+          <div class="avatar">GL</div>
+        </div>
+      </div>
+      <!-- Row 2: nav links -->
+      <div class="nav-bar" style="padding-top:0;padding-bottom:0;border-top:none;">
+        <div class="nav-links" style="margin-left:0;">
+          <a href="#" class="nav-link active">Órdenes</a>
+          <a href="#" class="nav-link">Catálogo</a>
+          <a href="#" class="nav-link">Tiendas</a>
+          <a href="#" class="nav-link">Reportes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">App Sidebar — estado activo en Moss Dark</div>
+    <div style="display:flex;gap:0;border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;max-width:460px;">
+      <div class="app-sidebar" style="border-radius:0;">
+        <div style="padding:12px 16px 8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray-400);">Principal</div>
+        <a href="#" class="app-sidebar-link active">
+          <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="app-sidebar-link">
+          <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          Órdenes
+        </a>
+        <a href="#" class="app-sidebar-link">
+          <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Catálogo
+        </a>
+        <a href="#" class="app-sidebar-link">
+          <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Tiendas
+        </a>
+        <div style="padding:12px 16px 8px;margin-top:8px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray-400);">Configuración</div>
+        <a href="#" class="app-sidebar-link">
+          <svg class="sidebar-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4"/></svg>
+          Ajustes
+        </a>
+      </div>
+      <div style="flex:1;background:var(--gray-50);padding:var(--space-5);border-left:1px solid var(--gray-200);">
+        <div style="font-size:12px;color:var(--gray-500);margin-bottom:var(--space-3);">Contenido de la sección activa...</div>
+        <div class="skeleton skeleton-title" style="width:60%;"></div>
+        <div class="skeleton skeleton-text" style="width:90%;"></div>
+        <div class="skeleton skeleton-text" style="width:75%;"></div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">Breadcrumbs</div>
+    <div class="demo-box">
+      <nav class="breadcrumb">
+        <a href="#" class="breadcrumb-item">Inicio</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="#" class="breadcrumb-item">Órdenes</a>
+        <span class="breadcrumb-sep">›</span>
+        <a href="#" class="breadcrumb-item">Sub-Órdenes</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-item current">Sub-Orden #3421</span>
+      </nav>
+    </div>
+
+    <div class="subsection-title">Tab Navigation</div>
+    <div class="demo-box" style="padding-bottom:0;">
+      <div class="tabs">
+        <div class="tab active">Detalles</div>
+        <div class="tab">Productos <span class="badge badge-sm badge-pending" style="margin-left:4px;">8</span></div>
+        <div class="tab">Envío</div>
+        <div class="tab">Pagos</div>
+        <div class="tab">Historial</div>
+      </div>
+      <div style="padding:var(--space-5) 0 var(--space-2);font-size:13px;color:var(--gray-500);">Contenido del tab activo...</div>
+    </div>
+
+    <div class="subsection-title">Avatares</div>
+    <div class="demo-box">
+      <div class="flex-row" style="align-items:center;">
+        <div class="avatar avatar-lg" style="background:var(--lk-green);">TM</div>
+        <div class="avatar" style="background:var(--moss-dark);">AB</div>
+        <div class="avatar avatar-sm" style="background:var(--lk-sage);">CV</div>
+        <div class="avatar" style="background:var(--lk-purple);">GL</div>
+        <div class="avatar avatar-lg" style="background:var(--gray-300);color:var(--gray-600);">?</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       11 — TABLAS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s11">
+    <div class="section-header">
+      <span class="section-num">/ 11</span>
+      <h1 class="section-title">Tablas</h1>
+    </div>
+    <p class="section-desc">Header en gray-100 con borde inferior 2px. Filas blancas. Hover en gray-50. Paginación alineada a la derecha.</p>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><input type="checkbox" style="accent-color:var(--moss-dark);width:14px;height:14px;" /></th>
+            <th class="sortable sorted">Orden ↑</th>
+            <th>Tienda</th>
+            <th class="sortable">Fecha</th>
+            <th class="sortable">Total</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" style="accent-color:var(--moss-dark);width:14px;height:14px;" /></td>
+            <td><span style="font-family:var(--font-mono);font-size:13px;font-weight:600;">#8892</span></td>
+            <td><div style="font-weight:500;">La Moda</div><div style="font-size:12px;color:var(--gray-500);">Santiago</div></td>
+            <td style="color:var(--gray-600);font-size:13px;">12 ene 2025</td>
+            <td style="font-weight:600;">$124.500</td>
+            <td><span class="badge badge-success badge-dot">Completada</span></td>
+            <td><button class="btn btn-ghost btn-sm">Ver</button></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" style="accent-color:var(--moss-dark);width:14px;height:14px;" /></td>
+            <td><span style="font-family:var(--font-mono);font-size:13px;font-weight:600;">#8891</span></td>
+            <td><div style="font-weight:500;">Boutique Norte</div><div style="font-size:12px;color:var(--gray-500);">Concepción</div></td>
+            <td style="color:var(--gray-600);font-size:13px;">11 ene 2025</td>
+            <td style="font-weight:600;">$87.000</td>
+            <td><span class="badge badge-info badge-dot">En tránsito</span></td>
+            <td><button class="btn btn-ghost btn-sm">Ver</button></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" style="accent-color:var(--moss-dark);width:14px;height:14px;" /></td>
+            <td><span style="font-family:var(--font-mono);font-size:13px;font-weight:600;">#8890</span></td>
+            <td><div style="font-weight:500;">Moda Sur</div><div style="font-size:12px;color:var(--gray-500);">Puerto Montt</div></td>
+            <td style="color:var(--gray-600);font-size:13px;">10 ene 2025</td>
+            <td style="font-weight:600;">$45.000</td>
+            <td><span class="badge badge-warning badge-dot">Pendiente pago</span></td>
+            <td><button class="btn btn-ghost btn-sm">Ver</button></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" style="accent-color:var(--moss-dark);width:14px;height:14px;" /></td>
+            <td><span style="font-family:var(--font-mono);font-size:13px;font-weight:600;">#8889</span></td>
+            <td><div style="font-weight:500;">Estilo &amp; Co.</div><div style="font-size:12px;color:var(--gray-500);">Viña del Mar</div></td>
+            <td style="color:var(--gray-600);font-size:13px;">9 ene 2025</td>
+            <td style="font-weight:600;">$213.000</td>
+            <td><span class="badge badge-error badge-dot">Rechazada</span></td>
+            <td><button class="btn btn-ghost btn-sm">Ver</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="pagination">
+        <span style="font-size:13px;color:var(--gray-500);margin-right:auto;">1–4 de 248 órdenes</span>
+        <div class="page-btn disabled">‹</div>
+        <div class="page-btn active">1</div>
+        <div class="page-btn">2</div>
+        <div class="page-btn">3</div>
+        <span style="color:var(--gray-400);font-size:13px;">...</span>
+        <div class="page-btn">62</div>
+        <div class="page-btn">›</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       12 — BANNERS & ALERTAS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s12">
+    <div class="section-header">
+      <span class="section-num">/ 12</span>
+      <h1 class="section-title">Banners &amp; Alertas</h1>
+    </div>
+    <p class="section-desc">Alertas inline para feedback contextual. Banners para mensajes de sistema globales. Toasts para confirmaciones transitorias.</p>
+
+    <div class="subsection-title">Alertas inline</div>
+    <div class="flex-col">
+      <div class="alert alert-info">
+        <span class="alert-icon">ℹ️</span>
+        <div class="alert-body">
+          <div class="alert-title">Tu catálogo está en revisión</div>
+          Los productos enviados serán revisados en un plazo de 1–2 días hábiles.
+        </div>
+        <span class="alert-close">✕</span>
+      </div>
+      <div class="alert alert-success">
+        <span class="alert-icon">✅</span>
+        <div class="alert-body">
+          <div class="alert-title">Orden confirmada exitosamente</div>
+          La Sub-Orden #3421 fue despachada y el comprador fue notificado.
+        </div>
+        <span class="alert-close">✕</span>
+      </div>
+      <div class="alert alert-warning">
+        <span class="alert-icon">⚠️</span>
+        <div class="alert-body">
+          <div class="alert-title">Stock bajo en 3 productos</div>
+          Chaqueta Merino (2 ud.), Camisa Oxford (1 ud.) y Vestido Floral (0 ud.) están por agotarse.
+        </div>
+        <span class="alert-close">✕</span>
+      </div>
+      <div class="alert alert-error">
+        <span class="alert-icon">🚫</span>
+        <div class="alert-body">
+          <div class="alert-title">Error al procesar el pago</div>
+          La transacción fue rechazada. Verifica los datos de la tarjeta o intenta con otro medio de pago.
+        </div>
+        <span class="alert-close">✕</span>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">Banner global — con acción</div>
+    <div class="banner">
+      <span style="font-size:18px;">🎉</span>
+      <div class="banner-text">
+        <strong>Nueva funcionalidad:</strong> Ahora puedes generar facturas de consignación directamente desde la plataforma.
+        <a href="#" style="color:rgba(255,255,255,0.8);margin-left:8px;text-decoration:underline;">Conocer más →</a>
+      </div>
+      <span class="banner-close">✕</span>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">Toasts — notificaciones transitorias</div>
+    <div class="toast-container">
+      <div class="toast">
+        <span class="toast-icon">✅</span>
+        <div class="toast-body">
+          <div class="toast-title">Guardado exitosamente</div>
+          <div class="toast-msg">Los cambios fueron aplicados al catálogo.</div>
+        </div>
+        <span class="toast-close">✕</span>
+      </div>
+      <div class="toast" style="background:var(--error-text);">
+        <span class="toast-icon">🚫</span>
+        <div class="toast-body">
+          <div class="toast-title">Error de conexión</div>
+          <div class="toast-msg">No se pudo conectar con el servidor. Reintentando...</div>
+        </div>
+        <span class="toast-close">✕</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       13 — IMÁGENES & MEDIA
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s13">
+    <div class="section-header">
+      <span class="section-num">/ 13</span>
+      <h1 class="section-title">Imágenes &amp; Media</h1>
+    </div>
+    <p class="section-desc">Cada tipo de imagen tiene sus propios derivados generados por Shrine con ImageProcessing::Vips. JPG y WebP se generan en paralelo — usar siempre WebP vía <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">&lt;picture&gt;</code> con JPG como fallback.</p>
+
+    <div class="subsection-title">ProductImageUploader — productos y makers</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">
+      <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">resize_to_limit</code> — preserva ratio original, no recorta. Derivados en JPG + WebP.
+      Regla de uso: móvil → <code style="font-family:var(--font-mono);font-size:12px;">jpgSm</code>, desktop → <code style="font-family:var(--font-mono);font-size:12px;">jpgMd</code>, galería full → <code style="font-family:var(--font-mono);font-size:12px;">jpgLg</code>.
+    </p>
+    <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;">
+      <div style="flex:1;min-width:160px;">
+        <div style="background:var(--gray-100);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        </div>
+        <div style="margin-top:8px;">
+          <div style="font-size:12px;font-weight:600;color:var(--moss-dark);">jpg_sm / webp_sm</div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">426 × 240 px</div>
+          <div style="font-size:11px;color:var(--gray-400);">Móvil, miniaturas</div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <div style="background:var(--gray-100);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        </div>
+        <div style="margin-top:8px;">
+          <div style="font-size:12px;font-weight:600;color:var(--moss-dark);">jpg_md / webp_md <span style="background:var(--lk-purple-light);color:var(--lk-purple-deep);font-size:10px;padding:1px 6px;border-radius:3px;margin-left:4px;">default</span></div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">960 × 540 px</div>
+          <div style="font-size:11px;color:var(--gray-400);">Desktop, product cards</div>
+        </div>
+      </div>
+      <div style="flex:1;min-width:220px;">
+        <div style="background:var(--gray-100);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        </div>
+        <div style="margin-top:8px;">
+          <div style="font-size:12px;font-weight:600;color:var(--moss-dark);">jpg_lg / webp_lg</div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">1280 × 720 px</div>
+          <div style="font-size:11px;color:var(--gray-400);">Galería full, product show</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--lk-green-light);border:1px solid var(--success-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin-top:var(--space-4);font-size:12px;color:var(--success-text);">
+      <strong>Blurhash:</strong> generado automáticamente al subir. Usar como placeholder animado mientras carga el derivado real. Disponible en <code style="font-family:var(--font-mono);">image.metadata["blurhash"]</code>.
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-8);">CoverImageUploader — portada maker</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">
+      <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">resize_to_limit</code> — solo un tamaño XL, para headers de página de maker.
+    </p>
+    <div style="max-width:400px;">
+      <div style="background:var(--gray-100);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-300)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:var(--space-6);">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--moss-dark);">jpg_xl / webp_xl</div>
+          <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">1920 × 1080 px · 16:9</div>
+          <div style="font-size:11px;color:var(--gray-400);">Header portada de maker</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-8);">PromotionalBannerImageUploader — banners</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">
+      <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">resize_to_fill</code> — recorta para llenar exactamente. Tres derivados según contexto.
+    </p>
+    <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+      <div>
+        <div style="background:var(--gray-100);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/1;display:flex;align-items:center;justify-content:center;max-width:100%;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--gray-300)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        </div>
+        <div style="margin-top:6px;display:flex;gap:var(--space-6);">
+          <div>
+            <div style="font-size:12px;font-weight:600;color:var(--moss-dark);">desktop_jpg / desktop_webp</div>
+            <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">1440 × 360 px · 4:1</div>
+            <div style="font-size:11px;color:var(--gray-400);">Banner de homepage desktop</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <div style="background:var(--gray-100);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gray-300)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </div>
+          <div style="margin-top:6px;">
+            <div style="font-size:12px;font-weight:600;color:var(--moss-dark);">mobile_jpg / mobile_webp</div>
+            <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">800 × 600 px · 4:3</div>
+            <div style="font-size:11px;color:var(--gray-400);">Banner móvil</div>
+          </div>
+        </div>
+        <div style="flex:1;min-width:160px;">
+          <div style="background:var(--gray-100);border-radius:var(--radius-md);overflow:hidden;aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gray-300)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </div>
+          <div style="margin-top:6px;">
+            <div style="font-size:12px;font-weight:600;color:var(--moss-dark);">thumb_jpg</div>
+            <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">300 × 150 px · 2:1</div>
+            <div style="font-size:11px;color:var(--gray-400);">Miniatura en admin</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-8);">Contenedor de imagen en cards</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">
+      Las product cards usan altura fija responsiva con <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">bg-cover bg-center</code> — no aspect-ratio. Esto garantiza cards de altura uniforme en grids.
+    </p>
+    <div style="display:flex;gap:var(--space-3);align-items:flex-end;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="background:var(--gray-200);border-radius:var(--radius-md) var(--radius-md) 0 0;width:80px;height:36px;"></div>
+        <div style="font-size:10px;color:var(--gray-500);margin-top:4px;">h-36<br>144px<br>sm</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="background:var(--gray-300);border-radius:var(--radius-md) var(--radius-md) 0 0;width:80px;height:40px;"></div>
+        <div style="font-size:10px;color:var(--gray-500);margin-top:4px;">h-40<br>160px<br>sm:</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="background:var(--gray-400);border-radius:var(--radius-md) var(--radius-md) 0 0;width:80px;height:44px;"></div>
+        <div style="font-size:10px;color:var(--gray-500);margin-top:4px;">h-44<br>176px<br>md:</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="background:var(--gray-500);border-radius:var(--radius-md) var(--radius-md) 0 0;width:80px;height:48px;"></div>
+        <div style="font-size:10px;color:var(--gray-500);margin-top:4px;">h-48<br>192px<br>lg:</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="background:var(--moss-dark);border-radius:var(--radius-md) var(--radius-md) 0 0;width:80px;height:52px;"></div>
+        <div style="font-size:10px;color:var(--gray-500);margin-top:4px;">h-52<br>208px<br>xl:</div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-8);">Skeleton loading — placeholder animado</div>
+    <div class="demo-box">
+      <div style="display:flex;gap:var(--space-4);">
+        <div class="skeleton" style="width:72px;height:72px;border-radius:var(--radius-md);flex-shrink:0;"></div>
+        <div style="flex:1;">
+          <div class="skeleton skeleton-title" style="width:55%;"></div>
+          <div class="skeleton skeleton-text" style="width:80%;"></div>
+          <div class="skeleton skeleton-text" style="width:45%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       14 — LOADING & VACÍOS
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s14">
+    <div class="section-header">
+      <span class="section-num">/ 14</span>
+      <h1 class="section-title">Loading &amp; Vacíos</h1>
+    </div>
+    <p class="section-desc">El spinner usa lila — no verde. Los estados vacíos deben orientar al usuario con una acción clara.</p>
+
+    <div class="subsection-title">Spinners</div>
+    <div class="demo-box">
+      <div class="flex-row" style="align-items:center;gap:var(--space-6);">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-3);">
+          <div class="spinner spinner-sm"></div>
+          <span style="font-size:11px;color:var(--gray-500);">sm · 16px</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-3);">
+          <div class="spinner spinner-md"></div>
+          <span style="font-size:11px;color:var(--gray-500);">md · 28px</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-3);">
+          <div class="spinner spinner-lg"></div>
+          <span style="font-size:11px;color:var(--gray-500);">lg · 44px</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-3);">
+          <div class="spinner spinner-md" style="border-color:rgba(0,89,76,0.15);border-top-color:var(--lk-green);"></div>
+          <span style="font-size:11px;color:var(--gray-500);">brand (success)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">Skeleton loaders</div>
+    <div class="demo-box">
+      <div class="grid-2" style="gap:var(--space-5);">
+        <div>
+          <div class="demo-label">List item skeleton</div>
+          <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-3);">
+            <div class="skeleton" style="width:48px;height:48px;border-radius:var(--radius-md);flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="skeleton skeleton-text" style="width:70%;height:15px;margin-bottom:6px;"></div>
+              <div class="skeleton skeleton-text" style="width:50%;height:12px;"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:var(--space-3);margin-bottom:var(--space-3);">
+            <div class="skeleton" style="width:48px;height:48px;border-radius:var(--radius-md);flex-shrink:0;"></div>
+            <div style="flex:1;">
+              <div class="skeleton skeleton-text" style="width:85%;height:15px;margin-bottom:6px;"></div>
+              <div class="skeleton skeleton-text" style="width:40%;height:12px;"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="demo-label">Card skeleton</div>
+          <div class="skeleton" style="width:100%;height:120px;border-radius:var(--radius-lg);margin-bottom:var(--space-3);"></div>
+          <div class="skeleton skeleton-text" style="width:65%;height:16px;"></div>
+          <div class="skeleton skeleton-text" style="width:45%;height:13px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">Estado vacío</div>
+    <div class="demo-box">
+      <div class="empty-state">
+        <div class="empty-state-icon">📦</div>
+        <div class="empty-state-title">No hay órdenes todavía</div>
+        <div class="empty-state-desc">Cuando tus tiendas conectadas realicen pedidos, aparecerán aquí para que puedas gestionarlos.</div>
+        <button class="btn btn-primary btn-md">Invitar una tienda</button>
+      </div>
+    </div>
+
+    <div class="subsection-title" style="margin-top:var(--space-6);">Estado de error</div>
+    <div class="demo-box">
+      <div class="empty-state">
+        <div class="empty-state-icon" style="background:var(--error-bg);">⚡</div>
+        <div class="empty-state-title" style="color:var(--error-text);">Error al cargar los datos</div>
+        <div class="empty-state-desc">No pudimos conectar con el servidor. Verifica tu conexión e intenta de nuevo.</div>
+        <div class="flex-row" style="justify-content:center;">
+          <button class="btn btn-ghost btn-md">Contactar soporte</button>
+          <button class="btn btn-primary btn-md">Reintentar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+  <!-- ══════════════════════════════════════════
+       15 — RESPONSIVE / MOBILE
+  ══════════════════════════════════════════ -->
+  <section class="section" id="s15">
+    <div class="section-header">
+      <span class="section-num">/ 15</span>
+      <h1 class="section-title">Responsive / Mobile</h1>
+    </div>
+    <p class="section-desc">Breakpoints Tailwind estándar. Diseño mobile-first: el estilo base es móvil, se sobreescribe hacia arriba. Mínimo touch target: 44px.</p>
+
+    <!-- BREAKPOINTS -->
+    <div class="subsection-title">Breakpoints</div>
+    <div class="table-wrapper" style="margin-bottom:var(--space-6);">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Prefijo</th>
+            <th>Min-width</th>
+            <th>Dispositivo típico</th>
+            <th>Uso en Lokal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">—</code></td><td>0px</td><td>Móvil portrait</td><td>Layout base, 1 columna, nav hamburger</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">sm:</code></td><td>640px</td><td>Móvil landscape / tablet pequeño</td><td>2 columnas en product grid</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">md:</code></td><td>768px</td><td>Tablet</td><td>Sidebar visible, 3 columnas</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">lg:</code></td><td>1024px</td><td>Desktop pequeño</td><td>Layout completo, nav horizontal</td></tr>
+          <tr><td><code style="font-family:var(--font-mono);font-size:12px;">xl:</code></td><td>1280px</td><td>Desktop</td><td>Product card h-52, contenido expandido</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- NAVEGACIÓN MÓVIL -->
+    <div class="subsection-title">Navegación — móvil</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">
+      El header en móvil tiene <strong>dos drawers</strong>: el ícono hamburger (izquierda) abre el drawer de navegación desde la izquierda; el avatar (derecha) abre el drawer de usuario desde la derecha.
+    </p>
+    <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:flex-start;">
+
+      <!-- 1. Collapsed header -->
+      <div style="flex:1;min-width:200px;max-width:320px;">
+        <div class="demo-label">Header — colapsado</div>
+        <div style="border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;">
+          <div style="background:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;">
+            <!-- Left: hamburger -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--moss-dark)" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <!-- Center: logo -->
+            <span style="font-family:var(--font-serif);font-size:18px;color:var(--lk-green);font-weight:400;">Lokal</span>
+            <!-- Right: search + avatar -->
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--moss-dark)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--moss-dark);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;">GL</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--gray-400);margin-top:6px;">Hamburger izq → nav drawer · Avatar der → user drawer</p>
+      </div>
+
+      <!-- 2. Left nav drawer -->
+      <div style="flex:1;min-width:200px;max-width:320px;">
+        <div class="demo-label">Drawer izquierdo — Navegación</div>
+        <div style="border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;display:flex;min-height:220px;">
+          <!-- Drawer panel (slides from left) -->
+          <div style="width:200px;background:#fff;padding:16px;border-right:1px solid var(--gray-100);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <span style="font-family:var(--font-serif);font-size:16px;color:var(--lk-green);">Lokal</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <div style="padding:9px 10px;border-radius:var(--radius-md);font-size:13px;font-weight:600;color:var(--moss-dark);background:var(--gray-50);border-bottom:2px solid var(--lk-green);">Catálogo</div>
+              <div style="padding:9px 10px;font-size:13px;color:var(--gray-600);">Mis órdenes</div>
+              <div style="padding:9px 10px;font-size:13px;color:var(--gray-600);">Makers</div>
+              <div style="padding:9px 10px;font-size:13px;color:var(--gray-600);">Reportes</div>
+            </div>
+          </div>
+          <!-- Overlay dim (right of drawer) -->
+          <div style="flex:1;background:rgba(0,0,0,0.25);"></div>
+        </div>
+      </div>
+
+      <!-- 3. Right user drawer -->
+      <div style="flex:1;min-width:200px;max-width:320px;">
+        <div class="demo-label">Drawer derecho — Usuario</div>
+        <div style="border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;display:flex;min-height:220px;">
+          <!-- Overlay dim (left of drawer) -->
+          <div style="flex:1;background:rgba(0,0,0,0.25);"></div>
+          <!-- Drawer panel (slides from right) -->
+          <div style="width:200px;background:#fff;padding:16px;border-left:1px solid var(--gray-100);">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <!-- User info -->
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--gray-100);">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--moss-dark);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">GL</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--moss-dark);">Gabriel Lyon</div>
+                <div style="font-size:11px;color:var(--gray-500);">Tienda La Moda</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <div style="padding:9px 10px;font-size:13px;color:var(--gray-600);">Mi perfil</div>
+              <div style="padding:9px 10px;font-size:13px;color:var(--gray-600);">Configuración</div>
+              <div style="padding:9px 10px;font-size:13px;color:var(--error-text);">Cerrar sesión</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTONES MÓVIL -->
+    <div class="subsection-title" style="margin-top:var(--space-8);">Botones — móvil</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">
+      Los botones CTA de móvil van full-width con altura de 48px y font-size de <strong>16px</strong> —
+      iOS hace auto-zoom en cualquier input o botón menor de 16px. Los botones inline (tablas, cards) mantienen <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">btn-sm</code> o <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">btn-md</code> fijos.
+    </p>
+    <div style="max-width:360px;display:flex;flex-direction:column;gap:var(--space-3);">
+      <button class="btn btn-primary btn-lg" style="width:100%;font-size:16px;border-radius:var(--radius-lg);">Confirmar orden</button>
+      <button class="btn btn-secondary btn-lg" style="width:100%;font-size:16px;border-radius:var(--radius-lg);">Cancelar</button>
+      <div style="display:flex;gap:var(--space-3);">
+        <button class="btn btn-ghost btn-md" style="flex:1;font-size:15px;border-radius:var(--radius-md);">Volver</button>
+        <button class="btn btn-primary btn-md" style="flex:1;font-size:15px;border-radius:var(--radius-md);">Continuar</button>
+      </div>
+    </div>
+    <div style="margin-top:var(--space-3);background:var(--warning-bg);border:1px solid var(--warning-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);font-size:12px;color:var(--warning-text);">
+      <strong>iOS:</strong> font-size mínimo 16px en botones e inputs activos para evitar auto-zoom del viewport.
+    </div>
+
+    <!-- PRODUCT GRID MÓVIL -->
+    <div class="subsection-title" style="margin-top:var(--space-8);">Product grid — breakpoints</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">
+      <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5</code>
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3);max-width:380px;">
+      <div style="border:1px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;">
+        <div style="background:var(--gray-100);height:80px;"></div>
+        <div style="padding:8px;">
+          <div style="font-size:11px;color:var(--gray-500);">$12.000</div>
+          <div style="font-size:12px;color:var(--moss-dark);font-weight:300;line-clamp:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Camiseta básica</div>
+          <div style="font-size:10px;color:var(--gray-400);">Stock: 24</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;">
+        <div style="background:var(--gray-100);height:80px;"></div>
+        <div style="padding:8px;">
+          <div style="font-size:11px;color:var(--gray-500);">$8.500</div>
+          <div style="font-size:12px;color:var(--moss-dark);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Pantalón cargo</div>
+          <div style="font-size:10px;color:var(--gray-400);">Stock: 8</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;opacity:0.6;">
+        <div style="background:var(--gray-100);height:80px;"></div>
+        <div style="padding:8px;">
+          <div style="font-size:11px;color:var(--gray-500);">$22.000</div>
+          <div style="font-size:12px;color:var(--moss-dark);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Campera denim</div>
+          <div style="font-size:10px;color:var(--gray-400);">Stock: 3</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--gray-200);border-radius:var(--radius-md);overflow:hidden;opacity:0.6;">
+        <div style="background:var(--gray-100);height:80px;"></div>
+        <div style="padding:8px;">
+          <div style="font-size:11px;color:var(--gray-500);">$15.000</div>
+          <div style="font-size:12px;color:var(--moss-dark);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Vestido floral</div>
+          <div style="font-size:10px;color:var(--gray-400);">Stock: 12</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--gray-400);margin-top:var(--space-2);">2 columnas en móvil · imagen usa <code style="font-family:var(--font-mono);">jpgSm</code> (426×240)</p>
+
+    <!-- TABLA MÓVIL -->
+    <div class="subsection-title" style="margin-top:var(--space-8);">Tabla — móvil</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">Las tablas en móvil usan scroll horizontal con <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">overflow-x: auto</code>. Columnas no esenciales se ocultan con <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">hidden md:table-cell</code>. Acción siempre visible en la última columna.</p>
+    <div style="max-width:380px;border:1px solid var(--gray-200);border-radius:var(--radius-lg);overflow:hidden;">
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:340px;">
+          <thead>
+            <tr style="background:var(--gray-100);border-bottom:2px solid var(--gray-200);">
+              <th style="text-align:left;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-500);">Orden</th>
+              <th style="text-align:left;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-500);">Total</th>
+              <th style="text-align:left;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--gray-500);">Estado</th>
+              <th style="padding:8px 12px;"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--gray-100);">
+              <td style="padding:10px 12px;color:var(--moss-dark);font-weight:500;">#8892</td>
+              <td style="padding:10px 12px;color:var(--moss-dark);">$124.500</td>
+              <td style="padding:10px 12px;"><span style="font-size:11px;color:var(--success-text);display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;"></span>Completada</span></td>
+              <td style="padding:10px 12px;"><button style="font-size:12px;padding:4px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff;cursor:pointer;color:var(--moss-dark);">Ver</button></td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px;color:var(--moss-dark);font-weight:500;">#8891</td>
+              <td style="padding:10px 12px;color:var(--moss-dark);">$87.000</td>
+              <td style="padding:10px 12px;"><span style="font-size:11px;color:var(--info-text);display:flex;align-items:center;gap:4px;"><span style="width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;"></span>En tránsito</span></td>
+              <td style="padding:10px 12px;"><button style="font-size:12px;padding:4px 10px;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff;cursor:pointer;color:var(--moss-dark);">Ver</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="padding:8px 12px;border-top:1px solid var(--gray-100);font-size:11px;color:var(--gray-500);">1–2 de 248 órdenes</div>
+    </div>
+
+    <!-- FORMULARIOS MÓVIL -->
+    <div class="subsection-title" style="margin-top:var(--space-8);">Formularios — móvil</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">Siempre apilados en móvil (label arriba, input abajo). Layouts inline solo en <code style="font-family:var(--font-mono);font-size:12px;background:var(--gray-100);padding:1px 5px;border-radius:3px;">md:</code> o superior. Input height mínimo 44px para touch.</p>
+    <div style="max-width:360px;display:flex;flex-direction:column;gap:var(--space-4);">
+      <div>
+        <label style="font-size:13px;font-weight:500;color:var(--gray-700);display:block;margin-bottom:4px;">Nombre de la tienda</label>
+        <input type="text" value="Boutique Norte" style="width:100%;box-sizing:border-box;height:44px;border:1px solid var(--lk-purple);border-radius:var(--radius-md);padding:0 12px;font-size:14px;font-family:var(--font-sans);outline:none;box-shadow:0 0 0 3px var(--lk-purple-light);" />
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:500;color:var(--gray-700);display:block;margin-bottom:4px;">Ciudad</label>
+        <input type="text" placeholder="Santiago" style="width:100%;box-sizing:border-box;height:44px;border:1px solid var(--gray-300);border-radius:var(--radius-md);padding:0 12px;font-size:14px;font-family:var(--font-sans);outline:none;color:var(--moss-dark);" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;height:44px;">Guardar cambios</button>
+    </div>
+
+    <!-- DIALOGS MÓVIL -->
+    <div class="subsection-title" style="margin-top:var(--space-8);">Diálogos — móvil</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">En móvil los modales van full-width con margen lateral de 16px y el mismo border-radius de 12px. No bottom-sheet — mantiene comportamiento consistente con desktop.</p>
+    <div style="max-width:380px;background:rgba(0,0,0,0.35);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;justify-content:center;min-height:240px;">
+      <div style="background:#fff;border-radius:var(--radius-lg);padding:20px;width:100%;box-shadow:var(--shadow-lg);">
+        <h3 style="font-family:var(--font-serif);font-size:18px;color:var(--moss-dark);margin:0 0 8px;">Confirmar orden</h3>
+        <p style="font-size:13px;color:var(--gray-600);margin:0 0 20px;line-height:1.5;">¿Deseas confirmar la orden #8892 por $124.500?</p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn btn-ghost btn-sm">Cancelar</button>
+          <button class="btn btn-primary btn-sm">Confirmar</button>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--gray-400);margin-top:var(--space-2);">max-width: calc(100vw - 32px) en móvil · mismo layout que desktop</p>
+
+    <!-- TOUCH TARGETS -->
+    <div class="subsection-title" style="margin-top:var(--space-8);">Touch targets</div>
+    <p style="font-size:13px;color:var(--gray-600);margin-bottom:var(--space-4);">Todo elemento interactivo debe tener mínimo 44×44px de área táctil (Apple HIG / WCAG 2.5.5). Si el elemento visual es más pequeño, usar padding o pseudo-elemento.</p>
+    <div style="display:flex;gap:var(--space-6);flex-wrap:wrap;align-items:center;">
+      <div style="text-align:center;">
+        <div style="width:44px;height:44px;border:2px solid var(--lk-green);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin:0 auto;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lk-green)" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        </div>
+        <div style="font-size:11px;color:var(--gray-500);margin-top:6px;">44px min<br>OK</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:44px;height:44px;border:2px dashed var(--error-border);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative;">
+          <div style="width:24px;height:24px;border:1px solid var(--gray-300);border-radius:4px;background:var(--gray-100);"></div>
+        </div>
+        <div style="font-size:11px;color:var(--error-text);margin-top:6px;">24px visual<br>necesita padding</div>
+      </div>
+      <div style="font-size:13px;color:var(--gray-600);max-width:200px;line-height:1.5;">
+        Usar <code style="font-family:var(--font-mono);font-size:11px;background:var(--gray-100);padding:1px 4px;border-radius:3px;">p-2.5</code> como mínimo en iconos interactivos para alcanzar 44px con el área táctil.
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<script>
+  // Scroll-spy para sidebar activo
+  const sections = document.querySelectorAll('.section[id]');
+  const links = document.querySelectorAll('.sidebar-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        links.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

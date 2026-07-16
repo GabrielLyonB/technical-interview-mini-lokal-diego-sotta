@@ -1,0 +1,53 @@
+<% content_for :title, "Catálogo | Mini Lokal" %>
+
+<header class="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+  <div class="grid max-w-2xl gap-2">
+    <p class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Compra mayorista</p>
+    <h1 class="font-serif text-3xl leading-tight text-lk-green md:text-4xl">Productos de marcas locales</h1>
+    <p class="max-w-[65ch] text-sm text-gray-600 md:text-base">Arma una sola compra. Al confirmarla, separaremos los productos en una suborden para cada maker.</p>
+  </div>
+
+  <%= link_to cart_path, class: "inline-flex h-11 items-center justify-center gap-2 rounded-md border border-lk-charcoal px-4 text-sm font-bold text-lk-charcoal no-underline transition-colors hover:bg-lk-charcoal hover:text-gray-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple md:text-base" do %>
+    Revisar carrito
+    <% if current_cart.total_quantity.positive? %>
+      <span class="inline-grid h-6 min-w-6 place-items-center rounded-full bg-lk-purple-light px-1 text-xs font-bold tabular-nums text-lk-purple-deep"><%= current_cart.total_quantity %></span>
+    <% end %>
+  <% end %>
+</header>
+
+<div class="grid gap-16">
+  <% @makers.each do |maker| %>
+    <section class="grid gap-6" aria-labelledby="maker-<%= maker.id %>">
+      <header class="flex items-end justify-between gap-4 border-b border-gray-200 pb-3">
+        <div class="grid gap-1">
+          <p class="text-[10px] font-bold uppercase text-gray-500 md:text-xs">Maker</p>
+          <h2 id="maker-<%= maker.id %>" class="font-serif text-xl leading-tight text-lk-green md:text-[26px]"><%= maker.name %></h2>
+        </div>
+        <p class="text-xs text-gray-600 md:text-sm"><%= count_with_noun(maker.products.size, "producto", "productos") %> disponibles</p>
+      </header>
+
+      <div class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <% maker.products.sort_by(&:name).each do |product| %>
+          <article class="group flex min-w-0 flex-col overflow-hidden rounded-md border border-gray-200 bg-gray-0 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md">
+            <%= render "shared/product_visual", product: product %>
+
+            <div class="flex flex-1 flex-col gap-5 p-4">
+              <div class="grid gap-1">
+                <p class="text-xs text-gray-600 md:text-sm"><%= money(product.price_cents) %> neto</p>
+                <h3 class="min-w-0 text-base font-bold leading-5 text-lk-charcoal md:text-lg"><%= product.name %></h3>
+                <p class="text-xs text-gray-600 md:text-sm"><%= product.stock %> unidades disponibles</p>
+              </div>
+
+              <%= form_with url: cart_items_path, method: :post, class: "mt-auto grid grid-cols-[4.25rem_minmax(0,1fr)] gap-2" do |form| %>
+                <%= form.hidden_field :product_id, value: product.id %>
+                <%= form.label :quantity, "Cantidad", for: "product-#{product.id}-quantity", class: "sr-only" %>
+                <%= form.number_field :quantity, id: "product-#{product.id}-quantity", value: 1, min: 1, max: product.stock, step: 1, inputmode: "numeric", aria: { label: "Cantidad de #{product.name}" }, class: "h-11 w-full rounded-md border border-gray-300 bg-gray-0 px-2 text-center text-base text-lk-charcoal focus:border-lk-purple focus:outline-none focus:ring-3 focus:ring-lk-purple-light" %>
+                <%= form.submit "Agregar", class: "h-11 min-w-0 cursor-pointer rounded-md border border-transparent bg-lk-charcoal px-3 text-sm font-bold text-gray-0 transition-colors hover:bg-lk-charcoal-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lk-purple md:text-base" %>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>
