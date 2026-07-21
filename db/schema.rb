@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_16_122013) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_16_122014) do
   create_table "makers", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name", null: false
@@ -36,6 +36,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_16_122013) do
     t.datetime "created_at", null: false
     t.datetime "placed_at", null: false
     t.integer "shop_id", null: false
+    t.string "status", default: "placed", null: false
     t.datetime "updated_at", null: false
     t.index ["shop_id"], name: "index_orders_on_shop_id"
   end
