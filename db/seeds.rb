@@ -1,4 +1,5 @@
-shop = Shop.find_or_create_by!(name: "Almacén La Esquina")
+shop = Shop.find_or_initialize_by(name: "Almacén La Esquina")
+shop.update!(api_key: ENV.fetch("SHOP_API_KEY", "development-shop-api-key"))
 
 catalog = {
   "Casa Nativa" => [

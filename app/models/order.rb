@@ -4,6 +4,8 @@ class Order < ApplicationRecord
   has_many :sub_orders, dependent: :destroy
   has_many :order_items, through: :sub_orders
 
+  enum :status, { placed: "placed", cancelled: "cancelled" }, default: :placed
+
   validates :placed_at, presence: true
 
   def total_cents
@@ -17,6 +19,7 @@ end
 #
 #  id         :integer          not null, primary key
 #  placed_at  :datetime         not null
+#  status     :string           default("placed"), not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  shop_id    :integer          not null
